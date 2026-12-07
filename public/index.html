@@ -84,12 +84,48 @@
     .side{position:absolute;top:50%;z-index:2;transform:translateY(-50%);font-weight:700;font-size:1rem;color:#e8e8e8;letter-spacing:-.01em}
     .side-l{left:max(1.5rem,calc(50% - 600px))}
     .side-r{right:max(1.5rem,calc(50% - 600px));font-family:var(--mono);font-weight:500;color:#9a9a9a}
-    .title-wrap{position:relative;display:inline-block;transform:perspective(900px) rotateX(14deg) rotateY(-9deg) rotateZ(-2deg);filter:drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 8px rgba(255,255,255,.3)) drop-shadow(0 0 30px rgba(255,255,255,.18)) drop-shadow(0 18px 30px rgba(0,0,0,.9));margin-bottom:.4rem}
-    .glint{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;background:radial-gradient(circle,#fff 0 6%,rgba(255,255,255,.55) 12%,transparent 45%);mix-blend-mode:screen;animation:twinkle 3.6s ease-in-out infinite}
-    .glint::before,.glint::after{content:'';position:absolute;left:50%;top:50%;width:140px;height:2px;margin:-1px 0 0 -70px;background:linear-gradient(90deg,transparent,#fff 50%,transparent)}
-    .glint::after{transform:rotate(90deg);width:90px;margin-left:-45px}
-    .g1{left:28%;top:14%}.g2{left:66%;top:22%;animation-delay:1.2s;transform:scale(.7)}.g3{left:88%;top:70%;animation-delay:2.3s;transform:scale(.55)}
-    @keyframes twinkle{0%,100%{opacity:.15;scale:.6}45%{opacity:1;scale:1}60%{opacity:.9;scale:1.05}}
+    /* ── 3D CHROME LOGO ── */
+    .chrome-logo-wrap{position:relative;display:inline-block;margin-bottom:.4rem;animation:logo-float 5s ease-in-out infinite}
+    .chrome-logo-face,.chrome-logo-rim{font-family:'UnifrakturMaguntia',serif;font-size:clamp(4rem,13vw,11rem);font-weight:400;letter-spacing:.02em;white-space:nowrap;line-height:1;display:block}
+    .chrome-logo-face{position:relative;z-index:1;
+      background:linear-gradient(175deg,
+        #ffffff 0%,#f0f0f0 4%,#d8d8d8 8%,#ffffff 13%,#b0b0b0 18%,
+        #e8e8e8 23%,#ffffff 28%,#c0c0c0 33%,#f5f5f5 38%,#d0d0d0 43%,
+        #ffffff 48%,#a8a8a8 53%,#e0e0e0 58%,#ffffff 63%,#c8c8c8 68%,
+        #f0f0f0 73%,#b8b8b8 78%,#ffffff 83%,#d4d4d4 88%,#f8f8f8 93%,#ffffff 100%);
+      background-size:300% 300%;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+      filter:
+        drop-shadow(1px 1px 0 rgba(80,80,80,.9))
+        drop-shadow(2px 2px 0 rgba(60,60,60,.8))
+        drop-shadow(4px 4px 0 rgba(40,40,40,.7))
+        drop-shadow(6px 6px 0 rgba(20,20,20,.6))
+        drop-shadow(8px 8px 0 rgba(0,0,0,.5))
+        drop-shadow(0 40px 60px rgba(0,0,0,.95));
+      animation:logo-shimmer 5.5s linear infinite}
+    .chrome-logo-rim{position:absolute;left:0;top:0;z-index:2;
+      -webkit-text-fill-color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9);
+      filter:drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 20px rgba(255,255,255,.3));
+      animation:logo-rim 3.8s ease-in-out infinite}
+    .chrome-logo-halo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:110%;height:140%;z-index:0;
+      background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(255,255,255,.12) 0%,transparent 70%);
+      filter:blur(8px);animation:logo-glow 5s ease-in-out infinite;pointer-events:none}
+    @keyframes logo-float{
+      0%,100%{transform:perspective(700px) rotateX(8deg) rotateY(1deg) translateY(0)}
+      25%{transform:perspective(700px) rotateX(7deg) rotateY(-1deg) translateY(-20px)}
+      50%{transform:perspective(700px) rotateX(9deg) rotateY(0deg) translateY(-16px)}
+      75%{transform:perspective(700px) rotateX(7.5deg) rotateY(1.5deg) translateY(-8px)}}
+    @keyframes logo-shimmer{
+      0%{background-position:200% 0%}
+      100%{background-position:-200% 0%}}
+    @keyframes logo-rim{
+      0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 20px rgba(255,255,255,.3))}
+      33%{filter:drop-shadow(0 0 18px rgba(255,255,255,.9)) drop-shadow(0 0 32px rgba(255,255,255,.5))}
+      66%{filter:drop-shadow(0 0 8px rgba(255,255,255,.4)) drop-shadow(0 0 24px rgba(255,255,255,.2))}}
+    @keyframes logo-glow{
+      0%,100%{opacity:.7;transform:translate(-50%,-50%) scaleX(1)}
+      50%{opacity:1;transform:translate(-50%,-50%) scaleX(1.08)}}
     .hero-foot{position:absolute;left:0;right:0;bottom:2.2rem;z-index:2;max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;text-align:left}
     .hero-head{font-weight:800;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:#f4f4f4}
     .hero-side{max-width:400px}
@@ -106,11 +142,6 @@
     .hero-eyebrow{display:inline-flex;align-items:center;gap:.9rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#8a8a8a;margin-bottom:1.8rem;font-weight:400}
     .hero-eyebrow i{font-style:normal;color:#5a5a5a}
     .hero-eyebrow span.line{width:40px;height:1px;background:#4a4a4a}
-    .hero-title,.ht{font-family:'UnifrakturCook','UnifrakturMaguntia',serif;font-size:clamp(3rem,9vw,8.5rem);font-weight:700;letter-spacing:.015em;line-height:1.05;padding:0 .12em;white-space:nowrap}
-    .ht{position:absolute;left:0;top:0;pointer-events:none;user-select:none}
-    .ht-extrude{color:#9a9a9a;text-shadow:.004em .010em 0 #f2f2f2,.008em .020em 0 #d4d4d4,.012em .030em 0 #b8b8b8,.016em .040em 0 #9f9f9f,.020em .050em 0 #8b8b8b,.024em .060em 0 #7b7b7b,.028em .070em 0 #6e6e6e,.032em .080em 0 #646464,.036em .090em 0 #5b5b5b,.040em .100em 0 #545454,.044em .110em 0 #7d7d7d,.047em .118em 0 #c8c8c8,.050em .124em 0 #f0f0f0,.056em .150em .06em rgba(0,0,0,.85)}
-    .hero-title{position:relative;display:inline-block;color:#cfcfcf;background:linear-gradient(180deg,#f4f4f4 0%,#cfcfcf 14%,#8e8e8e 32%,#5d5d5d 48%,#3f3f3f 56%,#5a5a5a 66%,#9a9a9a 80%,#d8d8d8 94%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.008em #ffffff}
-    .ht-rim{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.016em #ffffff;filter:blur(.8px);opacity:.75;mix-blend-mode:screen}
     .hero-tagline{font-family:var(--mono);font-weight:400;font-size:clamp(.72rem,1.6vw,.85rem);color:#7a7a7a;letter-spacing:.2em;text-transform:uppercase;margin:1rem 0 2.2rem}
     .hero-sub{font-size:clamp(.95rem,2vw,1.1rem);color:var(--text2);max-width:520px;margin:0 auto 2.6rem;line-height:1.7;font-weight:300}
     .hero-sub strong{color:#f0f0f0;font-weight:500}
@@ -505,13 +536,10 @@
   <div class="side side-r" aria-hidden="true">[00]</div>
 
   <div class="hero-content">
-    <div class="title-wrap">
-      <span class="ht ht-extrude" aria-hidden="true">Odds Backpack</span>
-      <h1 class="hero-title">Odds Backpack</h1>
-      <span class="ht ht-rim" aria-hidden="true">Odds Backpack</span>
-      <span class="glint g1" aria-hidden="true"></span>
-      <span class="glint g2" aria-hidden="true"></span>
-      <span class="glint g3" aria-hidden="true"></span>
+    <div class="chrome-logo-wrap" aria-label="Odds Backpack">
+      <div class="chrome-logo-halo" aria-hidden="true"></div>
+      <div class="chrome-logo-face" aria-hidden="true">Odds Backpack</div>
+      <div class="chrome-logo-rim" aria-hidden="true">Odds Backpack</div>
     </div>
     <div class="hero-tagline">— rare skins. real prices. discord only. —</div>
   </div>
