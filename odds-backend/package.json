@@ -1,0 +1,21 @@
+{
+  "name": "odds-backpack-backend",
+  "version": "1.0.0",
+  "description": "Odds Backpack — Netlify Functions backend for Coinbase Commerce payments",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step — static public/ + serverless functions'",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "notes": {
+    "node-fetch": "Node 18+ has native fetch — no polyfill needed",
+    "crypto": "Built-in Node module — no install needed"
+  }
+}

@@ -1,96 +1,43 @@
-// netlify/functions/charge-status.js
-// GET /.netlify/functions/charge-status?id=<chargeId|chargeCode>
-// Polls Coinbase Commerce directly — source of truth, no memory dependency
-
-const COINBASE_API = 'https://api.commerce.coinbase.com';
-const API_KEY = process.env.COINBASE_API_KEY;
-
-// Status values Coinbase returns in timeline
-const TERMINAL_OK = new Set(['CONFIRMED', 'RESOLVED']);
-const TERMINAL_FAIL = new Set(['EXPIRED', 'CANCELED', 'UNRESOLVED']);
+const https = require('https');
 
 exports.handler = async (event) => {
-  const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Content-Type': 'application/json',
+  const id = event.queryStringParameters && event.queryStringParameters.id;
+  if (!id) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Missing id' }) };
+  }
+
+  const options = {
+    hostname: 'api.nowpayments.io',
+    path: `/v1/payment/${encodeURIComponent(id)}`,
+    method: 'GET',
+    headers: {
+      'x-api-key': process.env.NOWPAYMENTS_API_KEY,
+    },
   };
 
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
-  }
-
-  if (event.httpMethod !== 'GET') {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
-  }
-
-  if (!API_KEY) {
-    return { statusCode: 500, headers, body: JSON.stringify({ error: 'Payment provider not configured' }) };
-  }
-
-  const id = event.queryStringParameters?.id;
-  if (!id || id.length < 4) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing charge id' }) };
-  }
-
-  try {
-    // Charge code (8-char alphanum) → list endpoint with filter
-    // Charge id (UUID) → direct lookup
-    const isCode = /^[A-Z0-9]{8}$/.test(id.toUpperCase());
-    const url = isCode
-      ? `${COINBASE_API}/charges?charge_code=${id.toUpperCase()}`
-      : `${COINBASE_API}/charges/${id}`;
-
-    const res = await fetch(url, {
-      headers: {
-        'X-CC-Api-Key': API_KEY,
-        'X-CC-Version': '2018-03-22',
-      },
+  return new Promise((resolve) => {
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const json = JSON.parse(data);
+          const status = json.payment_status || '';
+          const confirmed = status === 'finished' || status === 'confirmed';
+          const failed = status === 'failed' || status === 'refunded' || status === 'expired';
+          resolve({
+            statusCode: 200,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status, confirmed, failed, raw: json }),
+          });
+        } catch {
+          resolve({ statusCode: 502, body: JSON.stringify({ error: 'Bad response from NowPayments' }) });
+        }
+      });
     });
-
-    const json = await res.json();
-
-    if (!res.ok) {
-      return {
-        statusCode: 502,
-        headers,
-        body: JSON.stringify({ error: json?.error?.message || 'Coinbase API error' }),
-      };
-    }
-
-    // Normalize — list vs single response
-    const charge = isCode ? json?.data?.[0] : json?.data;
-
-    if (!charge) {
-      return { statusCode: 404, headers, body: JSON.stringify({ error: 'Charge not found' }) };
-    }
-
-    // Extract current status from timeline (last entry wins)
-    const timeline = charge.timeline || [];
-    const latestStatus = timeline.length
-      ? timeline[timeline.length - 1].status
-      : 'NEW';
-
-    const confirmed = TERMINAL_OK.has(latestStatus);
-    const failed = TERMINAL_FAIL.has(latestStatus);
-
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        chargeId: charge.id,
-        chargeCode: charge.code,
-        status: latestStatus,
-        confirmed,
-        failed,
-        hostedUrl: charge.hosted_url,
-        expiresAt: charge.expires_at,
-        timeline,
-        metadata: charge.metadata || {},
-      }),
-    };
-  } catch (err) {
-    console.error('[charge-status] Error:', err);
-    return { statusCode: 500, headers, body: JSON.stringify({ error: 'Internal server error' }) };
-  }
+    req.on('error', (e) => {
+      resolve({ statusCode: 500, body: JSON.stringify({ error: e.message }) });
+    });
+    req.end();
+  });
 };

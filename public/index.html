@@ -735,7 +735,7 @@
       <div class="step reveal">
         <div class="step-num">02</div>
         <div class="step-title">Pay with crypto or Discord</div>
-        <div class="step-desc">Pay on-chain via Coinbase Commerce (BTC, ETH, USDC, SOL, LTC, XRP) or open a Discord ticket for PayPal.</div>
+        <div class="step-desc">Pay on-chain via NowPayments — pick any supported coin on the payment page — or open a Discord ticket for PayPal.</div>
       </div>
       <div class="step reveal">
         <div class="step-num">03</div>
@@ -854,31 +854,14 @@
           <span class="co-spin"></span>Waiting for payment…
         </div>
 
-        <!-- detail panel -->
-        <div class="co-detail show" id="coDetail">
-          <div class="co-amount-row">
-            <span class="co-amount-label">Amount</span>
-            <span class="co-amount-val" id="coAmountVal">—</span>
-          </div>
-          <div class="co-addr-row">
-            <div class="co-qr" id="coQrWrap">
-              <img id="coQrImg" src="" alt="QR">
-            </div>
-            <div class="co-addr-block">
-              <span class="co-addr-label">Send to address</span>
-              <div class="co-addr" id="coAddrText">—</div>
-              <button class="co-copy" id="coCopyBtn" onclick="copyAddr()">⧉ Copy address</button>
-            </div>
-          </div>
+        <!-- NowPayments hosted page prompt -->
+        <div class="co-detail show" id="coDetail" style="text-align:center;padding:1.2rem .8rem">
+          <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#5a5a5a;margin-bottom:.7rem">Payment page opened</div>
+          <div style="font-size:.8rem;color:#8a8a8a;margin-bottom:1.2rem;line-height:1.6">Select your preferred cryptocurrency on the NowPayments page. Once you send payment, this page detects it automatically.</div>
+          <button class="co-btn" id="hostedBtn" onclick="openHosted()" style="margin-bottom:.5rem">↗ Reopen payment page</button>
         </div>
 
-        <!-- coinbase hosted option -->
-        <div style="margin-bottom:.8rem;text-align:center">
-          <span style="font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#5a5a5a">or</span><br>
-          <button class="co-btn" id="hostedBtn" onclick="openHosted()" style="margin-top:.5rem">Open Coinbase payment page ↗</button>
-        </div>
-
-        <button class="co-btn ghost" onclick="goBack3to2()">← Change coin</button>
+        <button class="co-btn ghost" onclick="goBack3to2()" style="margin-top:.5rem">← Change method</button>
 
         <!-- success -->
         <div class="co-success" id="coSuccess">
@@ -1086,38 +1069,36 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          productName: curProduct.name,
-          priceEur: parseFloat(curProduct.price),
-          currency: sym
+          name: curProduct.name,
+          price: parseFloat(curProduct.price),
+          currency: 'EUR'
         })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to create charge');
 
-      activeChargeId = data.chargeId;
-      activeChargeCode = data.chargeCode;
-      activeHostedUrl = data.hostedUrl;
-
-      // extract address + amount
-      const symLow = sym.toLowerCase();
-      const amount = data.pricing?.[symLow]?.amount || data.cryptoAmount || '—';
-      const address = data.addresses?.[symLow] || data.cryptoAddress || '—';
-
-      document.getElementById('coAmountVal').textContent = amount + ' ' + sym;
-      document.getElementById('coAddrText').textContent = address;
-
-      // QR code via Google Charts
-      const qrUrl = 'https://chart.googleapis.com/chart?chs=200x200&cht=qr&choe=UTF-8&chl=' + encodeURIComponent(address);
-      document.getElementById('coQrImg').src = qrUrl;
+      activeChargeId = String(data.invoiceId);
+      activeHostedUrl = data.invoiceUrl;
 
       document.getElementById('loadingCharge').classList.remove('show');
 
-      // go to step 3
+      // NowPayments: redirect to hosted invoice page (handles all crypto selection)
+      if (data.invoiceUrl) {
+        window.open(data.invoiceUrl, '_blank');
+      }
+
+      // go to step 3 — polling for confirmation
       document.getElementById('step2').style.display = 'none';
       document.getElementById('step3').style.display = '';
       setPills(3);
 
-      setStatus('waiting', '<span class="co-spin"></span>Waiting for payment…');
+      // hide manual address fields — NowPayments handles payment on their page
+      const coDetail = document.getElementById('coDetail');
+      if (coDetail) coDetail.style.display = 'none';
+      const hostedBtn = document.getElementById('hostedBtn');
+      if (hostedBtn) { hostedBtn.style.display = ''; hostedBtn.onclick = openHosted; }
+
+      setStatus('waiting', '<span class="co-spin"></span>Waiting for payment — complete on the NowPayments page…');
       startPolling();
 
     } catch (err) {
@@ -1146,7 +1127,7 @@
   // ── POLLING ──
   function startPolling() {
     clearInterval(pollTimer);
-    const id = activeChargeId || activeChargeCode;
+    const id = activeChargeId;
     if (!id) return;
     pollTimer = setInterval(async ()=>{
       try {
@@ -1158,8 +1139,10 @@
         } else if (data.failed) {
           clearInterval(pollTimer);
           setStatus('failed', 'Payment failed or expired. Please try again.');
-        } else if (data.status === 'PENDING') {
+        } else if (data.status === 'confirming') {
           setStatus('pending', '<span class="co-spin"></span>Payment detected — confirming on-chain…');
+        } else if (data.status === 'waiting') {
+          setStatus('waiting', '<span class="co-spin"></span>Waiting for payment — complete on the NowPayments page…');
         }
       } catch(_) { /* network blip, keep polling */ }
     }, 5000);
@@ -1168,8 +1151,10 @@
   // ── SUCCESS ──
   function showSuccess() {
     setStatus('confirmed', '✓ Payment confirmed!');
-    document.getElementById('coDetail').classList.remove('show');
-    document.getElementById('hostedBtn').style.display = 'none';
+    const detail = document.getElementById('coDetail');
+    if (detail) detail.style.display = 'none';
+    const hBtn = document.getElementById('hostedBtn');
+    if (hBtn) hBtn.style.display = 'none';
     document.querySelectorAll('#step3 .co-btn.ghost').forEach(b=>b.style.display='none');
     document.getElementById('coSuccess').classList.add('show');
   }

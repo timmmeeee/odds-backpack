@@ -1,0 +1,40 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[dev]
+  port = 8888
+  targetPort = 3000
+  autoLaunch = false
+
+# API route rewrites — /api/* → /.netlify/functions/*
+[[redirects]]
+  from = "/api/create-charge"
+  to = "/.netlify/functions/create-charge"
+  status = 200
+
+[[redirects]]
+  from = "/api/webhook"
+  to = "/.netlify/functions/webhook"
+  status = 200
+
+[[redirects]]
+  from = "/api/charge-status"
+  to = "/.netlify/functions/charge-status"
+  status = 200
+
+# SPA fallback — serve index.html for any unmatched path
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
+  # esbuild handles node-fetch and crypto polyfills automatically
+
+[context.production.environment]
+  NODE_ENV = "production"
+
+[context.deploy-preview.environment]
+  NODE_ENV = "development"

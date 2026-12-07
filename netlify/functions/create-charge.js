@@ -1,120 +1,76 @@
-// netlify/functions/create-charge.js
-// POST /.netlify/functions/create-charge
-// Body: { accountType, accountName, priceEur, currency }
-// Returns: { chargeId, hostedUrl, cryptoAmount, cryptoAddress, expiresAt }
-
-const COINBASE_API = 'https://api.commerce.coinbase.com';
-const API_KEY = process.env.COINBASE_API_KEY;
-
-// Coinbase Commerce supported currencies
-const SUPPORTED = ['BTC', 'ETH', 'USDC', 'LTC', 'XRP', 'SOL'];
+const https = require('https');
 
 exports.handler = async (event) => {
-  const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Content-Type': 'application/json',
-  };
-
-  // Preflight
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: '' };
-  }
-
   if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
-  }
-
-  if (!API_KEY) {
-    console.error('[create-charge] COINBASE_API_KEY not set');
-    return { statusCode: 500, headers, body: JSON.stringify({ error: 'Payment provider not configured' }) };
+    return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
   let body;
   try {
-    body = JSON.parse(event.body || '{}');
+    body = JSON.parse(event.body);
   } catch {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
-  const { accountType, accountName, priceEur, currency } = body;
-
-  // Validate
-  if (!accountType || typeof priceEur !== 'number' || priceEur <= 0) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing or invalid fields' }) };
-  }
-  if (currency && !SUPPORTED.includes(currency)) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: `Unsupported currency: ${currency}` }) };
+  const { name, price, currency = 'EUR' } = body;
+  if (!name || !price) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Missing name or price' }) };
   }
 
-  // Build charge payload
-  // Coinbase Commerce uses local_price (always EUR here), customer picks crypto at hosted page
-  const chargePayload = {
-    name: `Odds Backpack — ${accountType}`,
-    description: accountName ? `Account: ${accountName}` : accountType,
-    local_price: {
-      amount: priceEur.toFixed(2),
-      currency: 'EUR',
+  const payload = JSON.stringify({
+    title: name,
+    price_amount: price,
+    price_currency: currency,
+    order_description: `Odds Backpack – ${name}`,
+    is_fixed_rate: true,
+    is_fee_paid_by_user: false,
+  });
+
+  const options = {
+    hostname: 'api.nowpayments.io',
+    path: '/v1/invoice',
+    method: 'POST',
+    headers: {
+      'x-api-key': process.env.NOWPAYMENTS_API_KEY,
+      'Content-Type': 'application/json',
+      'Content-Length': Buffer.byteLength(payload),
     },
-    pricing_type: 'fixed_price',
-    metadata: {
-      account_type: accountType,
-      account_name: accountName || '',
-      source: 'odds-backpack-checkout',
-    },
-    redirect_url: 'https://discord.gg/oddsbackpack',
-    cancel_url: 'https://discord.gg/oddsbackpack',
   };
 
-  try {
-    const res = await fetch(`${COINBASE_API}/charges`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CC-Api-Key': API_KEY,
-        'X-CC-Version': '2018-03-22',
-      },
-      body: JSON.stringify(chargePayload),
-    });
-
-    const json = await res.json();
-
-    if (!res.ok) {
-      console.error('[create-charge] Coinbase error:', json);
-      return {
-        statusCode: 502,
-        headers,
-        body: JSON.stringify({ error: json?.error?.message || 'Coinbase API error' }),
-      };
-    }
-
-    const charge = json.data;
-    const pricing = charge.pricing || {};
-
-    // Extract per-currency data if available
-    // Coinbase returns addresses + amounts once charge is created
-    const cryptoData = currency && pricing[currency.toLowerCase()]
-      ? {
-          cryptoAmount: pricing[currency.toLowerCase()].amount,
-          cryptoAddress: charge.addresses?.[currency.toLowerCase()] || null,
+  return new Promise((resolve) => {
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const json = JSON.parse(data);
+          if (res.statusCode !== 200 && res.statusCode !== 201) {
+            resolve({
+              statusCode: 502,
+              body: JSON.stringify({ error: json.message || 'NowPayments error', raw: json }),
+            });
+            return;
+          }
+          resolve({
+            statusCode: 200,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              invoiceId: json.id,
+              invoiceUrl: json.invoice_url,
+              status: json.payment_status,
+              price: json.price_amount,
+              currency: json.price_currency,
+            }),
+          });
+        } catch {
+          resolve({ statusCode: 502, body: JSON.stringify({ error: 'Bad response from NowPayments' }) });
         }
-      : {};
-
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        chargeId: charge.id,
-        chargeCode: charge.code,
-        hostedUrl: charge.hosted_url,
-        expiresAt: charge.expires_at,
-        pricing: charge.pricing,
-        addresses: charge.addresses,
-        ...cryptoData,
-      }),
-    };
-  } catch (err) {
-    console.error('[create-charge] Fetch error:', err);
-    return { statusCode: 500, headers, body: JSON.stringify({ error: 'Internal server error' }) };
-  }
+      });
+    });
+    req.on('error', (e) => {
+      resolve({ statusCode: 500, body: JSON.stringify({ error: e.message }) });
+    });
+    req.write(payload);
+    req.end();
+  });
 };
