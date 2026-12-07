@@ -59,6 +59,10 @@
     .nav-btn:hover{box-shadow:0 0 28px rgba(255,255,255,.25);transform:translateY(-1px)}
     .nav-btn svg{width:15px;height:15px;flex-shrink:0}
     @media(max-width:860px){.nav-pill{display:none}}
+    .nav-pill a.active{color:#f0f0f0;background:rgba(255,255,255,.08);border-bottom:2px solid #f0f0f0}
+    .page-section{display:none}
+    .page-section.active{display:block}
+    html{scroll-behavior:auto}
   </style>
 
   <style>
@@ -445,17 +449,21 @@
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="#top" class="nav-logo">Odds Backpack</a>
+    <a href="#" onclick="showPage('home');return false;" class="nav-logo">Odds Backpack</a>
     <div class="nav-pill">
-      <a href="#skins">Skins</a>
-      <a href="#pickaxes">Pickaxes</a>
-      <a href="#mystery">Mystery</a>
-      <a href="#ablauf">How it works</a>
-      <a href="#zahlung">Payment</a>
+      <a href="#" onclick="showPage('home');return false;" id="tab-home">Home</a>
+      <a href="#" onclick="showPage('skins');return false;" id="tab-skins">Skins</a>
+      <a href="#" onclick="showPage('pickaxes');return false;" id="tab-pickaxes">Pickaxes</a>
+      <a href="#" onclick="showPage('mystery');return false;" id="tab-mystery">Mystery</a>
+      <a href="#" onclick="showPage('howto');return false;" id="tab-howto">How it works</a>
+      <a href="#" onclick="showPage('payment');return false;" id="tab-payment">Payment</a>
     </div>
     <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">Discord <span class="arr">→</span></a>
   </div>
 </nav>
+
+<!-- HOME PAGE -->
+<div class="page-section" id="page-home">
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -493,7 +501,7 @@
       <p class="hero-sub">Cheap Fortnite accounts with rare skins, V-Bucks and more. Curated, categorized, delivered via Discord ticket.</p>
       <div class="hero-actions">
         <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">Join Discord <span class="arr">→</span></a>
-        <a href="#skins" class="pill ghost">Browse <span class="arr">↓</span></a>
+        <a href="#" onclick="showPage('skins');return false;" class="pill ghost">Browse <span class="arr">↓</span></a>
       </div>
     </div>
   </div>
@@ -522,6 +530,11 @@
     </div>
   </div>
 </section>
+
+</div><!-- /page-home -->
+
+<!-- SKINS PAGE -->
+<div class="page-section" id="page-skins">
 
 <!-- SKIN PACKS -->
 <section class="sec" id="skins" style="background:#080808">
@@ -591,6 +604,36 @@
   </div>
 </section>
 
+<!-- OTHER PRODUCTS (shown on skins tab) -->
+<section class="sec" style="background:#0a0a0a">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[05]</i><span class="line"></span>More product lines</div>
+    <h2 class="sec-title reveal">V-Bucks &amp; <span class="hl">Accounts</span></h2>
+    <p class="sec-desc reveal">V-Bucks accounts and clearly labeled NFA &amp; FA accounts.</p>
+    <div class="index-list reveal">
+      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
+        <span class="ix">01</span>
+        <span class="ix-name">V-Bucks</span>
+        <span class="ix-body">Accounts with a V-Bucks balance — buy and spend it in the item shop right away. No detours, no hassle.
+          <span class="ix-tags">V-Bucks included · Ready to use</span></span>
+        <span class="ix-go">↗</span>
+      </div>
+      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
+        <span class="ix">02</span>
+        <span class="ix-name">NFA &amp; FA</span>
+        <span class="ix-body">No Full Access and Full Access listed separately. Clear categories — you know exactly what you get.
+          <span class="ix-tags">NFA · Full Access · Clearly labeled</span></span>
+        <span class="ix-go">↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-skins -->
+
+<!-- PICKAXES PAGE -->
+<div class="page-section" id="page-pickaxes">
+
 <!-- PICKAXES & GLIDERS -->
 <section class="sec" id="pickaxes" style="background:#0a0a0a">
   <div class="sec-inner">
@@ -617,6 +660,11 @@
     </div>
   </div>
 </section>
+
+</div><!-- /page-pickaxes -->
+
+<!-- MYSTERY PAGE -->
+<div class="page-section" id="page-mystery">
 
 <!-- MYSTERY BACKPACKS -->
 <section class="sec" id="mystery" style="background:#080808">
@@ -662,30 +710,11 @@
   </div>
 </section>
 
-<!-- OTHER PRODUCTS -->
-<section class="sec" style="background:#0a0a0a">
-  <div class="sec-inner">
-    <div class="sec-label reveal"><i>[05]</i><span class="line"></span>More product lines</div>
-    <h2 class="sec-title reveal">V-Bucks &amp; <span class="hl">Accounts</span></h2>
-    <p class="sec-desc reveal">V-Bucks accounts and clearly labeled NFA &amp; FA accounts.</p>
-    <div class="index-list reveal">
-      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
-        <span class="ix">01</span>
-        <span class="ix-name">V-Bucks</span>
-        <span class="ix-body">Accounts with a V-Bucks balance — buy and spend it in the item shop right away. No detours, no hassle.
-          <span class="ix-tags">V-Bucks included · Ready to use</span></span>
-        <span class="ix-go">↗</span>
-      </div>
-      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
-        <span class="ix">02</span>
-        <span class="ix-name">NFA &amp; FA</span>
-        <span class="ix-body">No Full Access and Full Access listed separately. Clear categories — you know exactly what you get.
-          <span class="ix-tags">NFA · Full Access · Clearly labeled</span></span>
-        <span class="ix-go">↗</span>
-      </div>
-    </div>
-  </div>
-</section>
+</div><!-- /page-mystery -->
+
+<!-- FEATURES (on home page, injected above) -->
+<!-- HOW IT WORKS PAGE -->
+<div class="page-section" id="page-howto">
 
 <!-- FEATURES -->
 <div class="features-wrap">
@@ -722,7 +751,7 @@
 </div>
 
 <!-- HOW IT WORKS -->
-<section class="sec" id="ablauf" style="background:#080808">
+<section class="sec" id="ablauf" style="background:#0a0a0a">
   <div class="sec-inner">
     <div class="sec-label reveal"><i>[07]</i><span class="line"></span>How it works</div>
     <h2 class="sec-title reveal">How it <span class="hl">works</span></h2>
@@ -746,8 +775,13 @@
   </div>
 </section>
 
+</div><!-- /page-howto -->
+
+<!-- PAYMENT PAGE -->
+<div class="page-section" id="page-payment">
+
 <!-- PAYMENT -->
-<section class="sec" id="zahlung" style="background:#0a0a0a">
+<section class="sec" id="zahlung" style="background:#080808">
   <div class="sec-inner">
     <div class="sec-label reveal"><i>[08]</i><span class="line"></span>Payment methods</div>
     <h2 class="sec-title reveal"><span class="hl">Payment</span></h2>
@@ -763,7 +797,9 @@
   </div>
 </section>
 
-<!-- CTA -->
+</div><!-- /page-payment -->
+
+<!-- CTA (always visible, outside page sections) -->
 <section class="cta-wrap" style="background:#080808">
   <div class="cta-inner reveal">
     <div class="silk" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -875,6 +911,42 @@
     </div>
   </div>
 </div>
+
+<script>
+  // ── TAB SWITCHING ──
+  function showPage(id) {
+    // hide all page sections
+    document.querySelectorAll('.page-section').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    // show target
+    var target = document.getElementById('page-' + id);
+    if (target) target.classList.add('active');
+
+    // update nav pill active state
+    document.querySelectorAll('.nav-pill a').forEach(function(a) {
+      a.classList.remove('active');
+    });
+    var activeTab = document.getElementById('tab-' + id);
+    if (activeTab) activeTab.classList.add('active');
+
+    // scroll to top
+    window.scrollTo(0, 0);
+
+    // re-trigger IntersectionObserver reveals on new page (io defined in next script block)
+    if (typeof io !== 'undefined') {
+      document.querySelectorAll('#page-' + id + ' .reveal:not(.in)').forEach(function(el) {
+        io.unobserve(el);
+        io.observe(el);
+      });
+    }
+  }
+
+  // init: show home on load
+  document.addEventListener('DOMContentLoaded', function() {
+    showPage('home');
+  });
+</script>
 
 <script>
   // ── SCROLL / REVEAL / COUNT-UP ──
