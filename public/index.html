@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Odds Backpack — Fortnite Accounts</title>
-  <meta name="description" content="Odds Backpack — Fortnite Account Shop. Mystery Backpacks, Skin Packs €0.19 to €24.99, Pickaxes, Gliders. PayPal & Crypto. Discord ticket system.">
+  <meta name="description" content="Odds Backpack — Fortnite Account Shop. Mystery Chests, Skin Packs from €5, Premium Skins, Pickaxes, Gliders, V-Bucks. PayPal & Crypto. Discord ticket system.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=UnifrakturCook:wght@700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -261,6 +261,29 @@
   </style>
 
   <style>
+    /* ── PREMIUM SKINS ── */
+    .premium-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+    .premium-card{background:#0f0f0f;border:1px solid #232323;border-radius:14px;padding:1.2rem 1rem;cursor:pointer;transition:border-color .25s,transform .25s;text-align:left}
+    .premium-card:hover{border-color:#4a4a4a;transform:translateY(-3px)}
+    .premium-name{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem;line-height:1.3}
+    .premium-price{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.02em}
+
+    /* ── FAQ ── */
+    .faq-list{display:flex;flex-direction:column;gap:.6rem;margin-top:2rem}
+    .faq-item{background:#0f0f0f;border:1px solid #232323;border-radius:14px;overflow:hidden;transition:border-color .25s}
+    .faq-item[open]{border-color:#3a3a3a}
+    .faq-q{padding:1.2rem 1.4rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .faq-q::after{content:'＋';flex-shrink:0;font-size:1rem;color:var(--silver);transition:transform .2s}
+    .faq-item[open] .faq-q::after{transform:rotate(45deg)}
+    .faq-q::-webkit-details-marker{display:none}
+    .faq-a{padding:0 1.4rem 1.4rem;color:var(--silver);font-size:.88rem;line-height:1.7}
+    .faq-a p{margin:0 0 .6rem}
+    .faq-a p:last-child{margin-bottom:0}
+    @media(min-width:600px){.premium-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+    @media(min-width:900px){.premium-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  </style>
+
+  <style>
     /* ── CTA BANNER ── */
     .cta-wrap{padding:6rem 1.5rem;text-align:center}
     .cta-inner{max-width:820px;margin:0 auto;border:1px solid #262626;border-radius:28px;padding:4.5rem 2rem;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,.06),transparent 70%)}
@@ -452,11 +475,9 @@
     <a href="#" onclick="showPage('home');return false;" class="nav-logo">Odds Backpack</a>
     <div class="nav-pill">
       <a href="#" onclick="showPage('home');return false;" id="tab-home">Home</a>
-      <a href="#" onclick="showPage('skins');return false;" id="tab-skins">Skins</a>
-      <a href="#" onclick="showPage('pickaxes');return false;" id="tab-pickaxes">Pickaxes</a>
-      <a href="#" onclick="showPage('mystery');return false;" id="tab-mystery">Mystery</a>
+      <a href="#" onclick="showPage('shop');return false;" id="tab-shop">Shop</a>
       <a href="#" onclick="showPage('howto');return false;" id="tab-howto">How it works</a>
-      <a href="#" onclick="showPage('payment');return false;" id="tab-payment">Payment</a>
+      <a href="#" onclick="showPage('faq');return false;" id="tab-faq">FAQ</a>
     </div>
     <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">Discord <span class="arr">→</span></a>
   </div>
@@ -473,7 +494,7 @@
 
   <ul class="facts" aria-label="Shop facts">
     <li>"Odds Backpack" the account shop</li>
-    <li>Skin packs from € 0.19</li>
+    <li>Skin packs from € 5.00</li>
     <li>Up to 500 skins per account</li>
     <li>4 Mystery Tiers</li>
     <li>PayPal &amp; Crypto</li>
@@ -501,7 +522,7 @@
       <p class="hero-sub">Cheap Fortnite accounts with rare skins, V-Bucks and more. Curated, categorized, delivered via Discord ticket.</p>
       <div class="hero-actions">
         <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">Join Discord <span class="arr">→</span></a>
-        <a href="#" onclick="showPage('skins');return false;" class="pill ghost">Browse <span class="arr">↓</span></a>
+        <a href="#" onclick="showPage('shop');return false;" class="pill ghost">Browse <span class="arr">↓</span></a>
       </div>
     </div>
   </div>
@@ -516,16 +537,16 @@
     <p class="statement-text" id="statement">Most account shops are chaos. Here everything is <span class="hl">sorted</span>, <span class="hl">checked</span> and <span class="hl">ready now</span> — one ticket on Discord, and the account is yours.</p>
     <div class="stats reveal">
       <div class="stat">
-        <div class="stat-num"><em>€</em><span class="count" data-to="0.19" data-dec="2">0.19</span></div>
+        <div class="stat-num"><em>€</em><span class="count" data-to="5" data-dec="0">5</span></div>
         <div class="stat-label">Starting price<br>for skin packs</div>
       </div>
       <div class="stat">
-        <div class="stat-num"><span class="count" data-to="500">500</span></div>
-        <div class="stat-label">Skins in the biggest pack<br>6 tiers from 1 skin</div>
+        <div class="stat-num"><span class="count" data-to="200">200</span></div>
+        <div class="stat-label">Skins in the biggest pack<br>4 tiers from 6 skins</div>
       </div>
       <div class="stat">
         <div class="stat-num"><span class="count" data-to="4">4</span> <em>Tiers</em></div>
-        <div class="stat-label">Mystery backpacks<br>Worn to Overpacked</div>
+        <div class="stat-label">Mystery Chests<br>Bronze to Diamond</div>
       </div>
     </div>
   </div>
@@ -533,8 +554,8 @@
 
 </div><!-- /page-home -->
 
-<!-- SKINS PAGE -->
-<div class="page-section" id="page-skins">
+<!-- SHOP PAGE -->
+<div class="page-section" id="page-shop">
 
 <!-- SKIN PACKS -->
 <section class="sec" id="skins" style="background:#080808">
@@ -544,51 +565,35 @@
     <p class="sec-desc reveal">Accounts sorted by skin count — from budget to premium. Clear categories, no blind buys.</p>
     <img src="img/skin-packs-banner.webp" alt="Skin packs overview" class="packs-banner reveal">
     <div class="skin-scroll reveal" id="skinScroll">
-      <div class="skin-card" onclick="openCheckout('1–5 Skins','0.19')">
-        <img src="img/skins-1-5.webp" alt="1–5 Skins">
-        <div class="skin-card-body">
-          <div class="skin-card-range">1 – 5 Skins</div>
-          <div class="skin-card-price">€ 0.19</div>
-          <span class="skin-card-cta">Buy / Order on Discord →</span>
-        </div>
-      </div>
-      <div class="skin-card" onclick="openCheckout('6–20 Skins','0.59')">
+      <div class="skin-card" onclick="openCheckout('6–20 Skins','5.00')">
         <img src="img/skins-6-20.webp" alt="6–20 Skins">
         <div class="skin-card-body">
           <div class="skin-card-range">6 – 20 Skins</div>
-          <div class="skin-card-price">€ 0.59</div>
+          <div class="skin-card-price">€ 5.00</div>
           <span class="skin-card-cta">Buy / Order on Discord →</span>
         </div>
       </div>
-      <div class="skin-card" onclick="openCheckout('21–50 Skins','1.49')">
+      <div class="skin-card" onclick="openCheckout('21–50 Skins','7.00')">
         <img src="img/skins-21-50.webp" alt="21–50 Skins">
         <div class="skin-card-body">
           <div class="skin-card-range">21 – 50 Skins</div>
-          <div class="skin-card-price">€ 1.49</div>
+          <div class="skin-card-price">€ 7.00</div>
           <span class="skin-card-cta">Buy / Order on Discord →</span>
         </div>
       </div>
-      <div class="skin-card" onclick="openCheckout('51–100 Skins','2.49')">
+      <div class="skin-card" onclick="openCheckout('51–100 Skins','10.00')">
         <img src="img/skins-51-100.webp" alt="51–100 Skins">
         <div class="skin-card-body">
           <div class="skin-card-range">51 – 100 Skins</div>
-          <div class="skin-card-price">€ 2.49</div>
+          <div class="skin-card-price">€ 10.00</div>
           <span class="skin-card-cta">Buy / Order on Discord →</span>
         </div>
       </div>
-      <div class="skin-card" onclick="openCheckout('100–200 Skins','12.99')">
+      <div class="skin-card" onclick="openCheckout('100–200 Skins','15.00')">
         <img src="img/skins-100-200.webp" alt="100–200 Skins">
         <div class="skin-card-body">
           <div class="skin-card-range">100 – 200 Skins</div>
-          <div class="skin-card-price">€ 12.99</div>
-          <span class="skin-card-cta">Buy / Order on Discord →</span>
-        </div>
-      </div>
-      <div class="skin-card" onclick="openCheckout('200–500 Skins','24.99')">
-        <img src="img/skins-200-500.webp" alt="200–500 Skins">
-        <div class="skin-card-body">
-          <div class="skin-card-range">200 – 500 Skins</div>
-          <div class="skin-card-price">€ 24.99</div>
+          <div class="skin-card-price">€ 15.00</div>
           <span class="skin-card-cta">Buy / Order on Discord →</span>
         </div>
       </div>
@@ -604,40 +609,101 @@
   </div>
 </section>
 
-<!-- OTHER PRODUCTS (shown on skins tab) -->
+<!-- PREMIUM SKINS -->
 <section class="sec" style="background:#0a0a0a">
   <div class="sec-inner">
-    <div class="sec-label reveal"><i>[05]</i><span class="line"></span>More product lines</div>
-    <h2 class="sec-title reveal">V-Bucks &amp; <span class="hl">Accounts</span></h2>
-    <p class="sec-desc reveal">V-Bucks accounts and clearly labeled NFA &amp; FA accounts.</p>
-    <div class="index-list reveal">
-      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
-        <span class="ix">01</span>
-        <span class="ix-name">V-Bucks</span>
-        <span class="ix-body">Accounts with a V-Bucks balance — buy and spend it in the item shop right away. No detours, no hassle.
-          <span class="ix-tags">V-Bucks included · Ready to use</span></span>
-        <span class="ix-go">↗</span>
+    <div class="sec-label reveal"><i>[03]</i><span class="line"></span>Product line</div>
+    <h2 class="sec-title reveal">Premium <span class="hl">Skins</span></h2>
+    <p class="sec-desc reveal">Rare and exclusive skins — single accounts with specific cosmetics. OG, grail-tier, collector pieces.</p>
+    <div class="premium-grid reveal">
+      <div class="premium-card" onclick="openCheckout('Black Knight','25.00')">
+        <div class="premium-name">Black Knight</div>
+        <div class="premium-price">€ 25.00</div>
       </div>
-      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
-        <span class="ix">02</span>
-        <span class="ix-name">NFA &amp; FA</span>
-        <span class="ix-body">No Full Access and Full Access listed separately. Clear categories — you know exactly what you get.
-          <span class="ix-tags">NFA · Full Access · Clearly labeled</span></span>
-        <span class="ix-go">↗</span>
+      <div class="premium-card" onclick="openCheckout('Kratos','20.00')">
+        <div class="premium-name">Kratos</div>
+        <div class="premium-price">€ 20.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Galaxy Skin','20.00')">
+        <div class="premium-name">Galaxy</div>
+        <div class="premium-price">€ 20.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Sparkle Specialist','20.00')">
+        <div class="premium-name">Sparkle Specialist</div>
+        <div class="premium-price">€ 20.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Glow Skin','15.00')">
+        <div class="premium-name">Glow</div>
+        <div class="premium-price">€ 15.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Rogue Spider Knight','10.00')">
+        <div class="premium-name">Rogue Spider Knight</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Royale Bomber','10.00')">
+        <div class="premium-name">Royale Bomber</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Mega Bundle','10.00')">
+        <div class="premium-name">Mega Bundle</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Blue Squire','5.00')">
+        <div class="premium-name">Blue Squire</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Neo Versa','5.00')">
+        <div class="premium-name">Neo Versa</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('The Reaper','10.00')">
+        <div class="premium-name">The Reaper</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Psycho Bandit','5.00')">
+        <div class="premium-name">Psycho Bandit</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Elite Agent','10.00')">
+        <div class="premium-name">Elite Agent</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Dark Voyager','10.00')">
+        <div class="premium-name">Dark Voyager</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Trailblazer','5.00')">
+        <div class="premium-name">Trailblazer</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Omega','10.00')">
+        <div class="premium-name">Omega</div>
+        <div class="premium-price">€ 10.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Lara Croft','5.00')">
+        <div class="premium-name">Lara Croft</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Mako Skin','5.00')">
+        <div class="premium-name">Mako</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Rose Team Leader','2.50')">
+        <div class="premium-name">Rose Team Leader</div>
+        <div class="premium-price">€ 2.50</div>
+      </div>
+      <div class="premium-card" onclick="openCheckout('Rogue Agent','5.00')">
+        <div class="premium-name">Rogue Agent</div>
+        <div class="premium-price">€ 5.00</div>
       </div>
     </div>
   </div>
 </section>
 
-</div><!-- /page-skins -->
-
-<!-- PICKAXES PAGE -->
-<div class="page-section" id="page-pickaxes">
-
 <!-- PICKAXES & GLIDERS -->
-<section class="sec" id="pickaxes" style="background:#0a0a0a">
+<section class="sec" id="pickaxes" style="background:#080808">
   <div class="sec-inner">
-    <div class="sec-label reveal"><i>[03]</i><span class="line"></span>Product line</div>
+    <div class="sec-label reveal"><i>[04]</i><span class="line"></span>Product line</div>
     <h2 class="sec-title reveal">Pickaxes &amp; <span class="hl">Gliders</span></h2>
     <p class="sec-desc reveal">Accounts with rare cosmetics. Leviathan Axe, Mako Glider, Merry Mint Axe — for collector setups.</p>
     <img src="img/pickaxes-banner.webp" alt="Pickaxes and gliders" class="pickaxe-banner reveal">
@@ -661,48 +727,43 @@
   </div>
 </section>
 
-</div><!-- /page-pickaxes -->
-
-<!-- MYSTERY PAGE -->
-<div class="page-section" id="page-mystery">
-
 <!-- MYSTERY BACKPACKS -->
-<section class="sec" id="mystery" style="background:#080808">
+<section class="sec" id="mystery" style="background:#0a0a0a">
   <div class="sec-inner">
-    <div class="sec-label reveal"><i>[04]</i><span class="line"></span>Product line</div>
-    <h2 class="sec-title reveal">Mystery <span class="hl">Backpacks</span></h2>
-    <p class="sec-desc reveal">Four tiers — from Worn to Overpacked. You know the tier, not the account. Sometimes rare finds, always a deal.</p>
-    <img src="img/mystery-banner.webp" alt="Mystery Backpacks" class="mystery-banner reveal">
+    <div class="sec-label reveal"><i>[05]</i><span class="line"></span>Product line</div>
+    <h2 class="sec-title reveal">Mystery <span class="hl">Chests</span></h2>
+    <p class="sec-desc reveal">Four tiers — Bronze to Diamond. You know the tier, not the account. Sometimes rare finds, always a deal.</p>
+    <img src="img/mystery-banner.webp" alt="Mystery Chests" class="mystery-banner reveal">
     <div class="mystery-tiers reveal">
-      <div class="mystery-card" onclick="openCheckout('Worn Backpack','3.50')">
+      <div class="mystery-card" onclick="openCheckout('Bronze Mystery Chest','5.00')">
         <div class="id-top"><span>Odds ID</span><span>Tier 01</span></div>
-        <div class="id-name">Worn</div>
-        <div class="mystery-tier-name">Worn Backpack</div>
-        <div class="id-meta"><div><small>Price</small>€ 3.50</div><div><small>Contents</small>Mystery</div></div>
+        <div class="id-name">🥉 Bronze</div>
+        <div class="mystery-tier-name">Bronze Mystery Chest</div>
+        <div class="id-meta"><div><small>Price</small>€ 5.00</div><div><small>Contents</small>Mystery</div></div>
         <div class="barcode"></div>
         <span class="mystery-cta">Buy / Discord →</span>
       </div>
-      <div class="mystery-card" onclick="openCheckout('Loaded Backpack','4.99')">
+      <div class="mystery-card" onclick="openCheckout('Silver Mystery Chest','10.00')">
         <div class="id-top"><span>Odds ID</span><span>Tier 02</span></div>
-        <div class="id-name">Loaded</div>
-        <div class="mystery-tier-name">Loaded Backpack</div>
-        <div class="id-meta"><div><small>Price</small>€ 4.99</div><div><small>Contents</small>Mystery</div></div>
+        <div class="id-name">🥈 Silver</div>
+        <div class="mystery-tier-name">Silver Mystery Chest</div>
+        <div class="id-meta"><div><small>Price</small>€ 10.00</div><div><small>Contents</small>Mystery</div></div>
         <div class="barcode"></div>
         <span class="mystery-cta">Buy / Discord →</span>
       </div>
-      <div class="mystery-card" onclick="openCheckout('Heavy Backpack','8.99')">
+      <div class="mystery-card" onclick="openCheckout('Gold Mystery Chest','15.00')">
         <div class="id-top"><span>Odds ID</span><span>Tier 03</span></div>
-        <div class="id-name">Heavy</div>
-        <div class="mystery-tier-name">Heavy Backpack</div>
-        <div class="id-meta"><div><small>Price</small>€ 8.99</div><div><small>Contents</small>Mystery</div></div>
+        <div class="id-name">🥇 Gold</div>
+        <div class="mystery-tier-name">Gold Mystery Chest</div>
+        <div class="id-meta"><div><small>Price</small>€ 15.00</div><div><small>Contents</small>Mystery</div></div>
         <div class="barcode"></div>
         <span class="mystery-cta">Buy / Discord →</span>
       </div>
-      <div class="mystery-card top" onclick="openCheckout('Overpacked Backpack','15.99')">
+      <div class="mystery-card top" onclick="openCheckout('Diamond Mystery Chest','20.00')">
         <div class="id-top"><span>Odds ID</span><span>Tier 04</span></div>
-        <div class="id-name">Overpacked</div>
-        <div class="mystery-tier-name">Overpacked</div>
-        <div class="id-meta"><div><small>Price</small>€ 15.99</div><div><small>Contents</small>Mystery</div></div>
+        <div class="id-name">💎 Diamond</div>
+        <div class="mystery-tier-name">Diamond Mystery Chest</div>
+        <div class="id-meta"><div><small>Price</small>€ 20.00</div><div><small>Contents</small>Mystery</div></div>
         <div class="barcode"></div>
         <span class="mystery-cta">Buy / Discord →</span>
       </div>
@@ -710,7 +771,28 @@
   </div>
 </section>
 
-</div><!-- /page-mystery -->
+<!-- V-BUCKS -->
+<section class="sec" style="background:#080808">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[06]</i><span class="line"></span>Product line</div>
+    <h2 class="sec-title reveal">V-<span class="hl">Bucks</span></h2>
+    <p class="sec-desc reveal">Accounts preloaded with V-Bucks — spend them directly in the item shop. No waiting, no hassle.</p>
+    <div class="pickaxe-items reveal">
+      <div class="pickaxe-card" onclick="openCheckout('V-Bucks 2800–5000','5.00')">
+        <div class="pickaxe-label">2.800 – 5.000 V-BUCKS</div>
+        <div class="pickaxe-price">€ 5.00</div>
+        <div class="pickaxe-name">Buy / Discord →</div>
+      </div>
+      <div class="pickaxe-card" onclick="openCheckout('V-Bucks 5000–13500','10.00')">
+        <div class="pickaxe-label">5.000 – 13.500 V-BUCKS</div>
+        <div class="pickaxe-price">€ 10.00</div>
+        <div class="pickaxe-name">Buy / Discord →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-shop -->
 
 <!-- FEATURES (on home page, injected above) -->
 <!-- HOW IT WORKS PAGE -->
@@ -777,27 +859,66 @@
 
 </div><!-- /page-howto -->
 
-<!-- PAYMENT PAGE -->
-<div class="page-section" id="page-payment">
+<!-- FAQ PAGE -->
+<div class="page-section" id="page-faq">
 
-<!-- PAYMENT -->
-<section class="sec" id="zahlung" style="background:#080808">
+<!-- PAYMENT METHODS -->
+<section class="sec" style="background:#080808">
   <div class="sec-inner">
-    <div class="sec-label reveal"><i>[08]</i><span class="line"></span>Payment methods</div>
-    <h2 class="sec-title reveal"><span class="hl">Payment</span></h2>
-    <div class="pay-row reveal">
-      <div class="pay-pill"><span class="pay-dot"></span>PayPal (Discord)</div>
-      <div class="pay-pill"><span class="pay-dot"></span>Bitcoin</div>
-      <div class="pay-pill"><span class="pay-dot"></span>Ethereum</div>
-      <div class="pay-pill"><span class="pay-dot"></span>USDC</div>
-      <div class="pay-pill"><span class="pay-dot"></span>Solana</div>
-      <div class="pay-pill"><span class="pay-dot"></span>Litecoin</div>
-      <div class="pay-pill"><span class="pay-dot"></span>XRP</div>
+    <div class="sec-label reveal"><i>[08]</i><span class="line"></span>FAQ</div>
+    <h2 class="sec-title reveal">Frequently <span class="hl">Asked</span></h2>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary class="faq-q">What payment methods do you accept?</summary>
+        <div class="faq-a">
+          <p>We accept <strong>crypto via NowPayments</strong> — Bitcoin, Ethereum, USDC, Solana, Litecoin, XRP and more — directly on the checkout page. For <strong>PayPal</strong>, open a ticket on our Discord and we'll handle it there.</p>
+          <div class="pay-row">
+            <div class="pay-pill"><span class="pay-dot"></span>PayPal (Discord)</div>
+            <div class="pay-pill"><span class="pay-dot"></span>Bitcoin</div>
+            <div class="pay-pill"><span class="pay-dot"></span>Ethereum</div>
+            <div class="pay-pill"><span class="pay-dot"></span>USDC</div>
+            <div class="pay-pill"><span class="pay-dot"></span>Solana</div>
+            <div class="pay-pill"><span class="pay-dot"></span>Litecoin</div>
+            <div class="pay-pill"><span class="pay-dot"></span>XRP</div>
+          </div>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How does delivery work?</summary>
+        <div class="faq-a">
+          <p>Once your payment confirms, account details land directly in your Discord ticket — usually within minutes. No waiting days, no manual follow-up needed.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">How do I order via Discord?</summary>
+        <div class="faq-a">
+          <p>Join our Discord server and open a ticket in the <strong>#buy</strong> channel. Tell us which product you want, and we'll walk you through the rest — including PayPal payment and delivery.</p>
+          <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill ghost" style="display:inline-flex;margin-top:1rem;">Join Discord ↗</a>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Are the accounts safe to use?</summary>
+        <div class="faq-a">
+          <p>Every account is checked by us before it goes on sale. We clearly label NFA (No Full Access) and FA (Full Access) so you know exactly what you're getting. No random grab bags, no surprises.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">What is a Mystery Chest?</summary>
+        <div class="faq-a">
+          <p>Mystery Chests are accounts at a fixed tier — Bronze, Silver, Gold, or Diamond — where the exact skins are a surprise. You know the quality level, not the specific account. Sometimes rare finds, always a deal for the price.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Can I get a refund?</summary>
+        <div class="faq-a">
+          <p>Once an account is delivered and confirmed, we don't offer refunds — that's standard for digital goods. If there's a problem with your order, open a Discord ticket and we'll look into it.</p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
-</div><!-- /page-payment -->
+</div><!-- /page-faq -->
 
 <!-- CTA (always visible, outside page sections) -->
 <section class="cta-wrap" style="background:#080808">
