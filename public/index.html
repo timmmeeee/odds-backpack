@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odds Backpack — Fortnite Accounts</title>
+  <meta name="description" content="Odds Backpack — Fortnite Account Shop. Mystery Backpacks, Skin Packs €0.19 to €24.99, Pickaxes, Gliders. PayPal & Crypto. Discord ticket system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=UnifrakturCook:wght@700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── DARK CORE TOKENS ── */
+    :root {
+      --bg:        #080808;
+      --bg2:       #0f0f0f;
+      --bg3:       #161616;
+      --surface:   #1a1a1a;
+      --border:    #2a2a2a;
+      --border-h:  #3f3f3f;
+      --text:      #f0f0f0;
+      --text2:     #a0a0a0;
+      --muted:     #606060;
+      --silver:    #c8c8c8;
+      --mono:      'JetBrains Mono',ui-monospace,monospace;
+      --chrome: linear-gradient(180deg,
+        #ffffff 0%, #d0d0d0 20%, #888888 40%,
+        #d8d8d8 55%, #ffffff 65%, #9a9a9a 80%, #e0e0e0 100%);
+      --chrome-h: linear-gradient(90deg,#8a8a8a 0%,#ffffff 30%,#9a9a9a 55%,#ffffff 80%,#b0b0b0 100%);
+      color-scheme: dark;
+    }
+
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    html,body{background:#080808;color:#a0a0a0;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:rgba(200,200,200,.15);color:#fff}
+    ::-webkit-scrollbar{width:4px;background:#080808}
+    ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px}
+    ::-webkit-scrollbar-thumb:hover{background:#3f3f3f}
+
+    .progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:200;background:var(--chrome-h);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 10px rgba(255,255,255,.35)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+  </style>
+
+  <style>
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 1.5rem 0;pointer-events:none}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:56px}
+    .nav-inner>*{pointer-events:auto}
+    .nav-logo{font-family:'UnifrakturMaguntia',serif;font-size:1.5rem;background:var(--chrome);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px rgba(255,255,255,.08))}
+    .nav-pill{display:flex;gap:.2rem;background:rgba(14,14,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #242424;border-radius:999px;padding:5px}
+    .nav-pill a{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;padding:9px 16px;border-radius:999px;transition:color .2s,background .2s}
+    .nav-pill a:hover{color:#fff;background:rgba(255,255,255,.06)}
+    .nav-btn{display:flex;align-items:center;gap:.5rem;background:#f0f0f0;color:#080808;border:1px solid #f0f0f0;padding:11px 20px;border-radius:999px;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:box-shadow .2s,transform .2s;white-space:nowrap}
+    .nav-btn:hover{box-shadow:0 0 28px rgba(255,255,255,.25);transform:translateY(-1px)}
+    .nav-btn svg{width:15px;height:15px;flex-shrink:0}
+    @media(max-width:860px){.nav-pill{display:none}}
+  </style>
+
+  <style>
+    /* ── HERO ── */
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 12rem;position:relative;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background-image:url('cathedral.png');background-size:cover;background-position:center top;opacity:.1;pointer-events:none}
+    .hero-grid{position:absolute;left:-50%;right:-50%;bottom:-10%;height:60%;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;mask-image:linear-gradient(to top,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);animation:gridmove 6s linear infinite;pointer-events:none}
+    @keyframes gridmove{to{background-position:0 64px,0 0}}
+    .hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 100% 60% at 50% 100%, #080808 20%, transparent 100%),linear-gradient(to bottom, #080808 0%, transparent 25%, transparent 75%, #080808 100%);pointer-events:none}
+    .hero-content{position:relative;z-index:1}
+    .facts{position:absolute;top:92px;right:max(1.5rem,calc(50% - 600px));z-index:2;list-style:none;text-align:right;font-weight:700;font-size:clamp(.85rem,1.4vw,1.05rem);line-height:1.28;letter-spacing:-.01em;color:#f0f0f0}
+    .facts li{opacity:0;transform:translateY(8px);animation:factin .6s cubic-bezier(.2,.7,.2,1) forwards}
+    .facts li:nth-child(1){animation-delay:.15s}.facts li:nth-child(2){animation-delay:.25s}.facts li:nth-child(3){animation-delay:.35s}.facts li:nth-child(4){animation-delay:.45s}.facts li:nth-child(5){animation-delay:.55s}.facts li:nth-child(6){animation-delay:.65s}
+    @keyframes factin{to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.facts li{opacity:1;transform:none}}
+    .live{display:inline-flex;align-items:center;gap:8px}
+    .live::before{content:'';width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.25}}
+    .side{position:absolute;top:50%;z-index:2;transform:translateY(-50%);font-weight:700;font-size:1rem;color:#e8e8e8;letter-spacing:-.01em}
+    .side-l{left:max(1.5rem,calc(50% - 600px))}
+    .side-r{right:max(1.5rem,calc(50% - 600px));font-family:var(--mono);font-weight:500;color:#9a9a9a}
+    .title-wrap{position:relative;display:inline-block;transform:perspective(900px) rotateX(14deg) rotateY(-9deg) rotateZ(-2deg);filter:drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 0 8px rgba(255,255,255,.3)) drop-shadow(0 0 30px rgba(255,255,255,.18)) drop-shadow(0 18px 30px rgba(0,0,0,.9));margin-bottom:.4rem}
+    .glint{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;background:radial-gradient(circle,#fff 0 6%,rgba(255,255,255,.55) 12%,transparent 45%);mix-blend-mode:screen;animation:twinkle 3.6s ease-in-out infinite}
+    .glint::before,.glint::after{content:'';position:absolute;left:50%;top:50%;width:140px;height:2px;margin:-1px 0 0 -70px;background:linear-gradient(90deg,transparent,#fff 50%,transparent)}
+    .glint::after{transform:rotate(90deg);width:90px;margin-left:-45px}
+    .g1{left:28%;top:14%}.g2{left:66%;top:22%;animation-delay:1.2s;transform:scale(.7)}.g3{left:88%;top:70%;animation-delay:2.3s;transform:scale(.55)}
+    @keyframes twinkle{0%,100%{opacity:.15;scale:.6}45%{opacity:1;scale:1}60%{opacity:.9;scale:1.05}}
+    .hero-foot{position:absolute;left:0;right:0;bottom:2.2rem;z-index:2;max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;text-align:left}
+    .hero-head{font-weight:800;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:#f4f4f4}
+    .hero-side{max-width:400px}
+    .hero-side .hero-actions{justify-content:flex-start;flex-wrap:nowrap}
+    .hero-side .hero-sub{margin:0 0 1.2rem;max-width:none;font-size:.95rem;color:#a8a8a8}
+    .pill{display:inline-flex;align-items:center;gap:.9rem;background:#f2f2f2;color:#0a0a0a;padding:7px 7px 7px 22px;border-radius:999px;font-weight:600;font-size:.88rem;transition:transform .25s,box-shadow .25s}
+    .pill .arr{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0a0a0a;color:#fff;font-size:.95rem;transition:transform .25s}
+    .pill:hover{box-shadow:0 0 34px rgba(255,255,255,.22);transform:translateY(-1px)}
+    .pill:hover .arr{transform:rotate(-45deg)}
+    .pill.ghost{background:transparent;color:#f0f0f0;border:1px solid #333}
+    .pill.ghost .arr{background:#f0f0f0;color:#0a0a0a}
+    .pill.ghost:hover .arr{transform:translateY(2px)}
+    @media(max-width:900px){.side,.facts{display:none}.hero-foot{position:static;flex-direction:column;align-items:flex-start;margin-top:3rem;padding:0}.hero{justify-content:center}}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:.9rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#8a8a8a;margin-bottom:1.8rem;font-weight:400}
+    .hero-eyebrow i{font-style:normal;color:#5a5a5a}
+    .hero-eyebrow span.line{width:40px;height:1px;background:#4a4a4a}
+    .hero-title,.ht{font-family:'UnifrakturCook','UnifrakturMaguntia',serif;font-size:clamp(3rem,9vw,8.5rem);font-weight:700;letter-spacing:.015em;line-height:1.05;padding:0 .12em;white-space:nowrap}
+    .ht{position:absolute;left:0;top:0;pointer-events:none;user-select:none}
+    .ht-extrude{color:#9a9a9a;text-shadow:.004em .010em 0 #f2f2f2,.008em .020em 0 #d4d4d4,.012em .030em 0 #b8b8b8,.016em .040em 0 #9f9f9f,.020em .050em 0 #8b8b8b,.024em .060em 0 #7b7b7b,.028em .070em 0 #6e6e6e,.032em .080em 0 #646464,.036em .090em 0 #5b5b5b,.040em .100em 0 #545454,.044em .110em 0 #7d7d7d,.047em .118em 0 #c8c8c8,.050em .124em 0 #f0f0f0,.056em .150em .06em rgba(0,0,0,.85)}
+    .hero-title{position:relative;display:inline-block;color:#cfcfcf;background:linear-gradient(180deg,#f4f4f4 0%,#cfcfcf 14%,#8e8e8e 32%,#5d5d5d 48%,#3f3f3f 56%,#5a5a5a 66%,#9a9a9a 80%,#d8d8d8 94%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.008em #ffffff}
+    .ht-rim{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.016em #ffffff;filter:blur(.8px);opacity:.75;mix-blend-mode:screen}
+    .hero-tagline{font-family:var(--mono);font-weight:400;font-size:clamp(.72rem,1.6vw,.85rem);color:#7a7a7a;letter-spacing:.2em;text-transform:uppercase;margin:1rem 0 2.2rem}
+    .hero-sub{font-size:clamp(.95rem,2vw,1.1rem);color:var(--text2);max-width:520px;margin:0 auto 2.6rem;line-height:1.7;font-weight:300}
+    .hero-sub strong{color:#f0f0f0;font-weight:500}
+    .hero-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+    .hero-cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--chrome);color:#080808;padding:16px 30px;border-radius:999px;font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 10px 40px rgba(255,255,255,.12);transition:box-shadow .25s,transform .25s}
+    .hero-cta:hover{box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 10px 50px rgba(255,255,255,.28);transform:translateY(-2px)}
+    .hero-cta svg{width:17px;height:17px}
+    .scroll-hint{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);z-index:1;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:#555;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+    .scroll-hint::after{content:'';width:1px;height:34px;background:linear-gradient(#777,transparent);animation:drip 2s ease-in-out infinite}
+    @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  </style>
+
+  <style>
+    /* ── STATEMENT + STATS ── */
+    .statement{padding:8rem 1.5rem 5rem;background:#080808}
+    .statement-text{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(1.6rem,4.2vw,3.2rem);line-height:1.18;letter-spacing:-.02em;color:#f0f0f0;max-width:1050px}
+    .statement-text .w{opacity:.14;transition:opacity .35s ease}
+    .statement-text .w.on{opacity:1}
+    .statement-text .hl{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(255,255,255,.18))}
+    @media (prefers-reduced-motion:reduce){.statement-text .w{opacity:1}}
+    .stats{margin-top:4.5rem;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #222;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.015)}
+    .stat{padding:2.2rem 2rem;border-left:1px solid #1e1e1e}
+    .stat:first-child{border-left:0}
+    .stat-num{font-weight:900;font-size:clamp(2.8rem,6.5vw,5.2rem);line-height:1;letter-spacing:-.05em;background:linear-gradient(180deg,#ffffff 0%,#e6e6e6 30%,#7a7a7a 52%,#cfcfcf 70%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(255,255,255,.12));font-variant-numeric:tabular-nums}
+    .stat-num em{font-style:normal;font-size:.55em;letter-spacing:-.02em}
+    .stat-label{margin-top:1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a;line-height:1.7}
+    @media(max-width:700px){.stats{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid #1e1e1e}.stat:first-child{border-top:0}}
+  </style>
+
+  <style>
+    /* ── SHARED SECTION ── */
+    .sec{padding:6rem 1.5rem;border-top:1px solid rgba(255,255,255,.05)}
+    .sec-inner{max-width:1200px;margin:0 auto}
+    .sec-label{display:flex;align-items:center;gap:.9rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a;margin-bottom:1.2rem;font-weight:400}
+    .sec-label i{font-style:normal;color:#5a5a5a}
+    .sec-label .line{width:40px;height:1px;background:#3a3a3a}
+    .sec-title{font-family:'Inter',sans-serif;font-weight:900;font-size:clamp(2rem,5.5vw,3.8rem);line-height:1;letter-spacing:-.035em;text-transform:uppercase;color:var(--text);margin-bottom:1rem}
+    .sec-title .hl{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .sec-desc{color:var(--text2);max-width:520px;line-height:1.7;margin-bottom:2.8rem;font-size:.95rem;font-weight:300}
+  </style>
+
+  <style>
+    /* ── SKIN PACKS ── */
+    .skin-scroll{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem;scrollbar-width:thin;scrollbar-color:#2a2a2a #080808}
+    .skin-scroll::-webkit-scrollbar{height:3px}
+    .skin-scroll::-webkit-scrollbar-track{background:#080808}
+    .skin-scroll::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px}
+    .skin-card{flex:0 0 340px;scroll-snap-align:start;background:#0f0f0f;border:1px solid #232323;border-radius:18px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;cursor:pointer}
+    .skin-card:hover{border-color:#4a4a4a;transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(255,255,255,.04)}
+    .skin-card img{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;display:block;transition:transform .5s ease}
+    .skin-card:hover img{transform:scale(1.03)}
+    .packs-banner{width:100%;display:block;border-radius:18px;border:1px solid #232323;margin-bottom:1.6rem}
+    .skin-card-body{padding:1.1rem 1.2rem 1.3rem}
+    .skin-card-range{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a;margin-bottom:.4rem}
+    .skin-card-price{font-weight:800;font-size:1.6rem;color:var(--text);letter-spacing:-.02em}
+    .skin-card-cta{font-family:var(--mono);font-size:.66rem;color:var(--silver);margin-top:.7rem;letter-spacing:.12em;text-transform:uppercase;display:block}
+    .scroll-nav{display:flex;gap:.5rem;margin-top:1.2rem;justify-content:flex-end}
+    .scroll-btn{background:transparent;border:1px solid #2a2a2a;border-radius:999px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,background .2s;color:var(--text2)}
+    .scroll-btn:hover{border-color:#6a6a6a;background:rgba(255,255,255,.04)}
+    .scroll-btn svg{width:14px;height:14px}
+  </style>
+
+  <style>
+    /* ── PICKAXES ── */
+    .pickaxe-banner{width:100%;border-radius:18px;display:block;margin-bottom:1.2rem;border:1px solid #232323}
+    .pickaxe-items{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .pickaxe-card{background:#0f0f0f;border:1px solid #232323;border-radius:18px;padding:1.4rem;text-align:left;transition:border-color .25s,transform .25s;cursor:pointer}
+    .pickaxe-card:hover{border-color:#4a4a4a;transform:translateY(-3px)}
+    .pickaxe-label{font-family:var(--mono);font-size:.62rem;color:#6a6a6a;margin-bottom:.5rem;letter-spacing:.16em}
+    .pickaxe-price{font-weight:800;font-size:1.5rem;color:var(--text);letter-spacing:-.02em}
+    .pickaxe-name{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);margin-top:.5rem}
+    @media(max-width:600px){.pickaxe-items{grid-template-columns:1fr}}
+  </style>
+
+  <style>
+    /* ── MYSTERY BACKPACKS ── */
+    .mystery-banner{width:100%;border-radius:18px;display:block;margin-bottom:1.2rem;border:1px solid #232323}
+    .mystery-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+    .mystery-card{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(160deg,#151515,#0b0b0b);border:1px solid #262626;border-radius:22px;padding:1.3rem 1.3rem 1.2rem;text-align:left;aspect-ratio:5/6.4;display:flex;flex-direction:column;transition:border-color .3s,transform .3s,box-shadow .3s;cursor:pointer}
+    .mystery-card::after{content:'';position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);transform:translateX(-60%);transition:transform .9s ease}
+    .mystery-card:hover{border-color:#555;transform:translateY(-4px) rotate(-.6deg);box-shadow:0 24px 50px rgba(0,0,0,.7)}
+    .mystery-card:hover::after{transform:translateX(60%)}
+    .mystery-card.top{border-color:#4a4a4a;box-shadow:0 0 40px rgba(255,255,255,.05)}
+    .id-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a}
+    .id-top span:first-child{color:#e8e8e8}
+    .id-name{margin-top:auto;font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff,#9a9a9a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .mystery-tier-name{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a;margin:.4rem 0 1rem}
+    .id-meta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;font-weight:700;color:#f0f0f0;font-size:1rem}
+    .id-meta small{display:block;font-family:var(--mono);font-weight:400;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a;margin-bottom:.2rem}
+    .barcode{height:30px;margin-top:1rem;border-radius:3px;opacity:.85;background:repeating-linear-gradient(90deg,#e8e8e8 0 2px,transparent 2px 4px,#e8e8e8 4px 5px,transparent 5px 8px,#e8e8e8 8px 11px,transparent 11px 12px,#e8e8e8 12px 13px,transparent 13px 17px)}
+    .mystery-cta{font-family:var(--mono);font-size:.62rem;color:var(--silver);margin-top:.8rem;display:block;letter-spacing:.14em;text-transform:uppercase}
+  </style>
+
+  <style>
+    /* ── INDEX ROWS ── */
+    .index-list{border-top:1px solid #1f1f1f}
+    .index-row{display:grid;grid-template-columns:60px minmax(0,1.1fr) minmax(0,1fr) 48px;align-items:center;gap:1.5rem;padding:2.2rem 0;border-bottom:1px solid #1f1f1f;transition:padding .3s,background .3s;cursor:pointer}
+    .ix{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:#6a6a6a}
+    .ix-name{font-weight:800;font-size:clamp(2.2rem,6vw,4.6rem);letter-spacing:-.045em;line-height:1;color:#f2f2f2;transition:letter-spacing .3s}
+    .ix-body{color:#a0a0a0;font-size:.92rem;line-height:1.6;font-weight:300}
+    .ix-tags{display:block;margin-top:.7rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a}
+    .ix-go{width:46px;height:46px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;color:#e8e8e8;font-size:1.05rem;transition:background .3s,color .3s,transform .3s}
+    .index-row:hover{padding-left:.8rem;background:linear-gradient(90deg,rgba(255,255,255,.03),transparent)}
+    .index-row:hover .ix-name{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .index-row:hover .ix-go{background:#f0f0f0;color:#0a0a0a;transform:rotate(45deg)}
+    @media(max-width:760px){.index-row{grid-template-columns:40px 1fr 46px}.ix-body{grid-column:2/4}}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+    .product-card{background:#0f0f0f;border:1px solid #232323;border-radius:20px;padding:2rem;position:relative;overflow:hidden;transition:border-color .25s,transform .25s;cursor:pointer}
+    .product-card:hover{border-color:#4a4a4a;transform:translateY(-3px)}
+    .product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#5a5a5a,transparent)}
+    .card-kicker{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a;margin-bottom:1rem;display:block}
+    .card-title{font-weight:900;font-size:1.5rem;letter-spacing:-.03em;text-transform:uppercase;color:var(--text);margin-bottom:.6rem;line-height:1.05}
+    .card-desc{color:var(--text2);font-size:.88rem;line-height:1.7;margin-bottom:1.2rem;font-weight:300}
+    .card-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+    .tag{border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:.25rem .7rem;font-family:var(--mono);font-size:.6rem;color:#7a7a7a;letter-spacing:.12em}
+    .card-cta{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);color:var(--silver);font-size:.66rem;margin-top:1.3rem;letter-spacing:.12em;text-transform:uppercase}
+  </style>
+
+  <style>
+    /* ── FEATURES BENTO ── */
+    .features-wrap{background:#0a0a0a;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:6rem 1.5rem}
+    .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+    .bento-card{background:linear-gradient(180deg,#121212,#0c0c0c);border:1px solid #222;border-radius:20px;padding:2rem;position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .25s}
+    .bento-card:hover{border-color:#444}
+    .bento-card.wide{grid-column:span 2}
+    .bento-card .big{position:absolute;top:-.15em;right:.2em;font-family:'UnifrakturMaguntia',serif;font-size:9rem;line-height:1;background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.12;pointer-events:none}
+    .feat-num{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a;margin-bottom:.8rem;font-weight:400}
+    .feat-title{font-weight:900;font-size:1.5rem;letter-spacing:-.03em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem;line-height:1.05}
+    .feat-desc{color:var(--text2);font-size:.88rem;line-height:1.7;font-weight:300;max-width:440px}
+    @media(max-width:800px){.bento{grid-template-columns:1fr}.bento-card.wide{grid-column:auto}}
+  </style>
+
+  <style>
+    /* ── HOW IT WORKS ── */
+    .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+    .step{background:#0f0f0f;border:1px solid #232323;border-radius:20px;padding:1.8rem;position:relative}
+    .step-num{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:#8a8a8a;display:inline-flex;align-items:center;gap:.6rem;margin-bottom:2.4rem}
+    .step-num::after{content:'';width:28px;height:1px;background:#3a3a3a}
+    .step-title{font-weight:900;font-size:1.3rem;letter-spacing:-.02em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem}
+    .step-desc{color:var(--text2);font-size:.86rem;line-height:1.7;font-weight:300}
+  </style>
+
+  <style>
+    /* ── PAYMENT ── */
+    .pay-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+    .pay-pill{background:#0f0f0f;border:1px solid #232323;border-radius:999px;padding:.8rem 1.5rem;display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+    .pay-dot{width:6px;height:6px;border-radius:50%;background:#d0d0d0;box-shadow:0 0 8px rgba(255,255,255,.6)}
+  </style>
+
+  <style>
+    /* ── CTA BANNER ── */
+    .cta-wrap{padding:6rem 1.5rem;text-align:center}
+    .cta-inner{max-width:820px;margin:0 auto;border:1px solid #262626;border-radius:28px;padding:4.5rem 2rem;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,.06),transparent 70%)}
+    .cta-inner::before{content:'';position:absolute;inset:0;background-image:url('cathedral.png');background-size:cover;background-position:center;opacity:.05;pointer-events:none}
+    .cta-title{font-family:'UnifrakturMaguntia',serif;font-size:clamp(2.4rem,6vw,4rem);color:transparent;background:var(--chrome);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 20px rgba(255,255,255,.1));position:relative;margin-bottom:1rem;padding:0 .1em;display:inline-block}
+    .cta-sub{color:#b0b0b0;max-width:400px;margin:0 auto 2.2rem;line-height:1.7;font-size:.92rem;font-weight:300;position:relative}
+    .cta-inner .pill{position:relative}
+    .silk{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .silk i{position:absolute;width:140%;height:60%;left:-20%;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22) 35%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.18) 75%,transparent);filter:blur(28px);animation:silk 14s ease-in-out infinite alternate}
+    .silk i:nth-child(1){top:-10%;transform:rotate(-12deg)}.silk i:nth-child(2){top:30%;transform:rotate(8deg);animation-duration:18s;animation-delay:-6s;opacity:.7}.silk i:nth-child(3){top:65%;transform:rotate(-5deg);animation-duration:22s;animation-delay:-11s;opacity:.5}
+    @keyframes silk{0%{translate:-12% 0;scale:1 1}50%{translate:6% -8%;scale:1.1 1.35}100%{translate:14% 6%;scale:.95 .9}}
+    .silk::after{content:'';position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  </style>
+
+  <style>
+    /* ── FOOTER ── */
+    footer{background:#080808;border-top:1px solid rgba(255,255,255,.05);padding:2.4rem 1.5rem;text-align:center}
+    .footer-logo{font-family:'UnifrakturMaguntia',serif;font-size:1.3rem;background:var(--chrome);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;margin-bottom:.5rem}
+    .footer-copy{font-family:var(--mono);color:var(--muted);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+    .footer-disc{color:var(--muted);font-size:.7rem;margin-top:.7rem;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.6;opacity:.6}
+  </style>
+
+  <style>
+    /* ── CHECKOUT MODAL ── */
+    .modal-backdrop{
+      position:fixed;inset:0;z-index:500;
+      background:rgba(0,0,0,.85);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      display:none;align-items:center;justify-content:center;
+      padding:1rem;
+    }
+    .modal-backdrop.open{display:flex}
+    .modal{
+      background:#0d0d0d;
+      border:1px solid #2a2a2a;
+      border-radius:24px;
+      width:100%;max-width:520px;
+      max-height:92vh;overflow-y:auto;
+      position:relative;
+      box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04) inset;
+    }
+    .modal-header{
+      padding:1.6rem 1.6rem 0;
+      display:flex;justify-content:space-between;align-items:flex-start;
+    }
+    .modal-title{font-weight:900;font-size:1.3rem;letter-spacing:-.03em;color:#f0f0f0;text-transform:uppercase}
+    .modal-sub{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:#6a6a6a;text-transform:uppercase;margin-top:.2rem}
+    .modal-close{
+      background:transparent;border:1px solid #2a2a2a;border-radius:50%;
+      width:36px;height:36px;cursor:pointer;color:#8a8a8a;font-size:1.1rem;
+      display:grid;place-items:center;transition:border-color .2s,color .2s;flex-shrink:0;
+    }
+    .modal-close:hover{border-color:#5a5a5a;color:#f0f0f0}
+    .modal-body{padding:1.6rem}
+
+    /* product display in modal */
+    .co-product{
+      background:#111;border:1px solid #222;border-radius:14px;
+      padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:1.2rem;
+    }
+    .co-prod-name{font-weight:700;color:#f0f0f0;font-size:.95rem}
+    .co-prod-range{font-family:var(--mono);font-size:.6rem;color:#6a6a6a;letter-spacing:.14em;text-transform:uppercase;margin-top:.15rem}
+    .co-price{font-weight:900;font-size:1.5rem;color:#f0f0f0;letter-spacing:-.03em}
+
+    /* step pills */
+    .co-steps{display:flex;gap:.4rem;margin-bottom:1.2rem}
+    .co-step-pill{
+      flex:1;text-align:center;padding:.5rem;border-radius:8px;
+      font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+      background:#111;border:1px solid #222;color:#5a5a5a;
+      transition:border-color .2s,color .2s,background .2s;
+    }
+    .co-step-pill.active{border-color:#4a4a4a;color:#e8e8e8;background:#181818}
+
+    /* payment method toggle */
+    .co-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#6a6a6a;margin-bottom:.7rem;display:block}
+    .co-methods{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.2rem}
+    .co-method{
+      background:#111;border:1px solid #222;border-radius:12px;
+      padding:.9rem 1rem;cursor:pointer;
+      font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a;
+      transition:border-color .2s,color .2s,background .2s;text-align:center;
+    }
+    .co-method.sel{border-color:#5a5a5a;color:#f0f0f0;background:#161616}
+
+    /* crypto selector */
+    .co-cryptos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.2rem}
+    .co-crypto{
+      background:#111;border:1px solid #222;border-radius:10px;
+      padding:.7rem .6rem;cursor:pointer;text-align:center;
+      font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#8a8a8a;
+      transition:border-color .2s,color .2s;
+    }
+    .co-crypto.sel{border-color:#5a5a5a;color:#f0f0f0;background:#161616}
+
+    /* payment detail panel */
+    .co-detail{background:#111;border:1px solid #222;border-radius:14px;padding:1.2rem;margin-bottom:1.2rem;display:none}
+    .co-detail.show{display:block}
+
+    /* address / QR row */
+    .co-addr-row{display:flex;gap:.8rem;align-items:flex-start;margin-top:.8rem}
+    .co-qr{width:80px;height:80px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#1a1a1a;border:1px solid #2a2a2a}
+    .co-qr img{width:100%;height:100%;display:block}
+    .co-addr-block{flex:1;min-width:0}
+    .co-addr-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#6a6a6a;margin-bottom:.4rem;display:block}
+    .co-addr{
+      font-family:var(--mono);font-size:.7rem;color:#c8c8c8;word-break:break-all;line-height:1.5;
+      background:#0a0a0a;border:1px solid #222;border-radius:8px;padding:.6rem .8rem;
+    }
+    .co-copy{
+      margin-top:.5rem;display:inline-flex;align-items:center;gap:.4rem;
+      font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+      color:#8a8a8a;cursor:pointer;background:transparent;border:1px solid #2a2a2a;border-radius:6px;
+      padding:.35rem .7rem;transition:border-color .2s,color .2s;
+    }
+    .co-copy:hover{border-color:#5a5a5a;color:#f0f0f0}
+    .co-copy.copied{border-color:#4a4a4a;color:#a0a0a0}
+
+    /* amount display */
+    .co-amount-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+    .co-amount-label{font-family:var(--mono);font-size:.62rem;color:#6a6a6a;letter-spacing:.12em;text-transform:uppercase}
+    .co-amount-val{font-weight:700;font-size:1.1rem;color:#f0f0f0;letter-spacing:-.02em}
+
+    /* status */
+    .co-status{
+      text-align:center;padding:1rem;border-radius:12px;
+      font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+      background:#111;border:1px solid #222;color:#6a6a6a;margin-bottom:1rem;
+    }
+    .co-status.waiting{color:#8a8a8a;border-color:#2a2a2a}
+    .co-status.pending{color:#c0a060;border-color:#4a3a20}
+    .co-status.confirmed{color:#60a870;border-color:#2a4a30;background:#0a1a0a}
+    .co-status.failed{color:#a86060;border-color:#4a2a2a;background:#1a0a0a}
+
+    /* spinner */
+    .co-spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.12);border-top-color:#8a8a8a;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:.4rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* success panel */
+    .co-success{display:none;text-align:center;padding:1rem 0}
+    .co-success.show{display:block}
+    .co-success-icon{font-size:2.5rem;margin-bottom:.8rem}
+    .co-success-title{font-weight:900;font-size:1.3rem;letter-spacing:-.03em;color:#f0f0f0;margin-bottom:.5rem}
+    .co-success-desc{color:#8a8a8a;font-size:.88rem;line-height:1.7;margin-bottom:1.4rem}
+
+    /* buttons */
+    .co-btn{
+      width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;
+      font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+      background:var(--chrome);color:#080808;
+      box-shadow:0 0 0 1px rgba(255,255,255,.3) inset;
+      transition:box-shadow .2s,transform .2s;
+    }
+    .co-btn:hover{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 30px rgba(255,255,255,.12);transform:translateY(-1px)}
+    .co-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .co-btn.ghost{background:transparent;color:#8a8a8a;border:1px solid #2a2a2a;box-shadow:none}
+    .co-btn.ghost:hover{border-color:#5a5a5a;color:#f0f0f0;box-shadow:none}
+
+    /* discord note */
+    .co-discord-note{
+      border:1px solid #222;border-radius:12px;padding:1rem;margin-bottom:1.2rem;
+      font-size:.82rem;line-height:1.6;color:#8a8a8a;text-align:center;
+    }
+    .co-discord-note strong{color:#c8c8c8}
+
+    /* error */
+    .co-error{
+      background:#1a0a0a;border:1px solid #4a2a2a;border-radius:10px;
+      padding:.8rem 1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;
+      color:#a86060;margin-bottom:1rem;display:none;
+    }
+    .co-error.show{display:block}
+
+    /* loading state */
+    .co-loading{text-align:center;padding:2rem 0;display:none}
+    .co-loading.show{display:block}
+    .co-loading-spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.08);border-top-color:#5a5a5a;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto .8rem}
+    .co-loading-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#6a6a6a}
+  </style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">Odds Backpack</a>
+    <div class="nav-pill">
+      <a href="#skins">Skins</a>
+      <a href="#pickaxes">Pickaxes</a>
+      <a href="#mystery">Mystery</a>
+      <a href="#ablauf">How it works</a>
+      <a href="#zahlung">Payment</a>
+    </div>
+    <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">Discord <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-vignette"></div>
+
+  <ul class="facts" aria-label="Shop facts">
+    <li>"Odds Backpack" the account shop</li>
+    <li>Skin packs from € 0.19</li>
+    <li>Up to 500 skins per account</li>
+    <li>4 Mystery Tiers</li>
+    <li>PayPal &amp; Crypto</li>
+    <li><span class="live">Open now</span></li>
+  </ul>
+
+  <div class="side side-l">Fortnite Accounts</div>
+  <div class="side side-r" aria-hidden="true">[00]</div>
+
+  <div class="hero-content">
+    <div class="title-wrap">
+      <span class="ht ht-extrude" aria-hidden="true">Odds Backpack</span>
+      <h1 class="hero-title">Odds Backpack</h1>
+      <span class="ht ht-rim" aria-hidden="true">Odds Backpack</span>
+      <span class="glint g1" aria-hidden="true"></span>
+      <span class="glint g2" aria-hidden="true"></span>
+      <span class="glint g3" aria-hidden="true"></span>
+    </div>
+    <div class="hero-tagline">— rare skins. real prices. discord only. —</div>
+  </div>
+
+  <div class="hero-foot">
+    <h2 class="hero-head">Accounts that<br>actually look good.</h2>
+    <div class="hero-side">
+      <p class="hero-sub">Cheap Fortnite accounts with rare skins, V-Bucks and more. Curated, categorized, delivered via Discord ticket.</p>
+      <div class="hero-actions">
+        <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">Join Discord <span class="arr">→</span></a>
+        <a href="#skins" class="pill ghost">Browse <span class="arr">↓</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">scroll</div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[01]</i><span class="line"></span>Why us</div>
+    <p class="statement-text" id="statement">Most account shops are chaos. Here everything is <span class="hl">sorted</span>, <span class="hl">checked</span> and <span class="hl">ready now</span> — one ticket on Discord, and the account is yours.</p>
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-num"><em>€</em><span class="count" data-to="0.19" data-dec="2">0.19</span></div>
+        <div class="stat-label">Starting price<br>for skin packs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span class="count" data-to="500">500</span></div>
+        <div class="stat-label">Skins in the biggest pack<br>6 tiers from 1 skin</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span class="count" data-to="4">4</span> <em>Tiers</em></div>
+        <div class="stat-label">Mystery backpacks<br>Worn to Overpacked</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKIN PACKS -->
+<section class="sec" id="skins" style="background:#080808">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[02]</i><span class="line"></span>Product line</div>
+    <h2 class="sec-title reveal">Skin <span class="hl">Packs</span></h2>
+    <p class="sec-desc reveal">Accounts sorted by skin count — from budget to premium. Clear categories, no blind buys.</p>
+    <img src="img/skin-packs-banner.webp" alt="Skin packs overview" class="packs-banner reveal">
+    <div class="skin-scroll reveal" id="skinScroll">
+      <div class="skin-card" onclick="openCheckout('1–5 Skins','0.19')">
+        <img src="img/skins-1-5.webp" alt="1–5 Skins">
+        <div class="skin-card-body">
+          <div class="skin-card-range">1 – 5 Skins</div>
+          <div class="skin-card-price">€ 0.19</div>
+          <span class="skin-card-cta">Buy / Order on Discord →</span>
+        </div>
+      </div>
+      <div class="skin-card" onclick="openCheckout('6–20 Skins','0.59')">
+        <img src="img/skins-6-20.webp" alt="6–20 Skins">
+        <div class="skin-card-body">
+          <div class="skin-card-range">6 – 20 Skins</div>
+          <div class="skin-card-price">€ 0.59</div>
+          <span class="skin-card-cta">Buy / Order on Discord →</span>
+        </div>
+      </div>
+      <div class="skin-card" onclick="openCheckout('21–50 Skins','1.49')">
+        <img src="img/skins-21-50.webp" alt="21–50 Skins">
+        <div class="skin-card-body">
+          <div class="skin-card-range">21 – 50 Skins</div>
+          <div class="skin-card-price">€ 1.49</div>
+          <span class="skin-card-cta">Buy / Order on Discord →</span>
+        </div>
+      </div>
+      <div class="skin-card" onclick="openCheckout('51–100 Skins','2.49')">
+        <img src="img/skins-51-100.webp" alt="51–100 Skins">
+        <div class="skin-card-body">
+          <div class="skin-card-range">51 – 100 Skins</div>
+          <div class="skin-card-price">€ 2.49</div>
+          <span class="skin-card-cta">Buy / Order on Discord →</span>
+        </div>
+      </div>
+      <div class="skin-card" onclick="openCheckout('100–200 Skins','12.99')">
+        <img src="img/skins-100-200.webp" alt="100–200 Skins">
+        <div class="skin-card-body">
+          <div class="skin-card-range">100 – 200 Skins</div>
+          <div class="skin-card-price">€ 12.99</div>
+          <span class="skin-card-cta">Buy / Order on Discord →</span>
+        </div>
+      </div>
+      <div class="skin-card" onclick="openCheckout('200–500 Skins','24.99')">
+        <img src="img/skins-200-500.webp" alt="200–500 Skins">
+        <div class="skin-card-body">
+          <div class="skin-card-range">200 – 500 Skins</div>
+          <div class="skin-card-price">€ 24.99</div>
+          <span class="skin-card-cta">Buy / Order on Discord →</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-nav">
+      <button class="scroll-btn" id="scrollLeft" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="scroll-btn" id="scrollRight" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PICKAXES & GLIDERS -->
+<section class="sec" id="pickaxes" style="background:#0a0a0a">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[03]</i><span class="line"></span>Product line</div>
+    <h2 class="sec-title reveal">Pickaxes &amp; <span class="hl">Gliders</span></h2>
+    <p class="sec-desc reveal">Accounts with rare cosmetics. Leviathan Axe, Mako Glider, Merry Mint Axe — for collector setups.</p>
+    <img src="img/pickaxes-banner.webp" alt="Pickaxes and gliders" class="pickaxe-banner reveal">
+    <div class="pickaxe-items reveal">
+      <div class="pickaxe-card" onclick="openCheckout('Leviathan Axe Account','17.99')">
+        <div class="pickaxe-label">LEVIATHAN AXE</div>
+        <div class="pickaxe-price">€ 17.99</div>
+        <div class="pickaxe-name">Buy / Discord →</div>
+      </div>
+      <div class="pickaxe-card" onclick="openCheckout('Mako Glider Account','7.99')">
+        <div class="pickaxe-label">MAKO GLIDER</div>
+        <div class="pickaxe-price">€ 7.99</div>
+        <div class="pickaxe-name">Buy / Discord →</div>
+      </div>
+      <div class="pickaxe-card" onclick="openCheckout('Merry Mint Axe Account','14.99')">
+        <div class="pickaxe-label">MERRY MINT AXE</div>
+        <div class="pickaxe-price">€ 14.99</div>
+        <div class="pickaxe-name">Buy / Discord →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MYSTERY BACKPACKS -->
+<section class="sec" id="mystery" style="background:#080808">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[04]</i><span class="line"></span>Product line</div>
+    <h2 class="sec-title reveal">Mystery <span class="hl">Backpacks</span></h2>
+    <p class="sec-desc reveal">Four tiers — from Worn to Overpacked. You know the tier, not the account. Sometimes rare finds, always a deal.</p>
+    <img src="img/mystery-banner.webp" alt="Mystery Backpacks" class="mystery-banner reveal">
+    <div class="mystery-tiers reveal">
+      <div class="mystery-card" onclick="openCheckout('Worn Backpack','3.50')">
+        <div class="id-top"><span>Odds ID</span><span>Tier 01</span></div>
+        <div class="id-name">Worn</div>
+        <div class="mystery-tier-name">Worn Backpack</div>
+        <div class="id-meta"><div><small>Price</small>€ 3.50</div><div><small>Contents</small>Mystery</div></div>
+        <div class="barcode"></div>
+        <span class="mystery-cta">Buy / Discord →</span>
+      </div>
+      <div class="mystery-card" onclick="openCheckout('Loaded Backpack','4.99')">
+        <div class="id-top"><span>Odds ID</span><span>Tier 02</span></div>
+        <div class="id-name">Loaded</div>
+        <div class="mystery-tier-name">Loaded Backpack</div>
+        <div class="id-meta"><div><small>Price</small>€ 4.99</div><div><small>Contents</small>Mystery</div></div>
+        <div class="barcode"></div>
+        <span class="mystery-cta">Buy / Discord →</span>
+      </div>
+      <div class="mystery-card" onclick="openCheckout('Heavy Backpack','8.99')">
+        <div class="id-top"><span>Odds ID</span><span>Tier 03</span></div>
+        <div class="id-name">Heavy</div>
+        <div class="mystery-tier-name">Heavy Backpack</div>
+        <div class="id-meta"><div><small>Price</small>€ 8.99</div><div><small>Contents</small>Mystery</div></div>
+        <div class="barcode"></div>
+        <span class="mystery-cta">Buy / Discord →</span>
+      </div>
+      <div class="mystery-card top" onclick="openCheckout('Overpacked Backpack','15.99')">
+        <div class="id-top"><span>Odds ID</span><span>Tier 04</span></div>
+        <div class="id-name">Overpacked</div>
+        <div class="mystery-tier-name">Overpacked</div>
+        <div class="id-meta"><div><small>Price</small>€ 15.99</div><div><small>Contents</small>Mystery</div></div>
+        <div class="barcode"></div>
+        <span class="mystery-cta">Buy / Discord →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER PRODUCTS -->
+<section class="sec" style="background:#0a0a0a">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[05]</i><span class="line"></span>More product lines</div>
+    <h2 class="sec-title reveal">V-Bucks &amp; <span class="hl">Accounts</span></h2>
+    <p class="sec-desc reveal">V-Bucks accounts and clearly labeled NFA &amp; FA accounts.</p>
+    <div class="index-list reveal">
+      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
+        <span class="ix">01</span>
+        <span class="ix-name">V-Bucks</span>
+        <span class="ix-body">Accounts with a V-Bucks balance — buy and spend it in the item shop right away. No detours, no hassle.
+          <span class="ix-tags">V-Bucks included · Ready to use</span></span>
+        <span class="ix-go">↗</span>
+      </div>
+      <div class="index-row" onclick="window.open('https://discord.gg/oddsbackpack','_blank')">
+        <span class="ix">02</span>
+        <span class="ix-name">NFA &amp; FA</span>
+        <span class="ix-body">No Full Access and Full Access listed separately. Clear categories — you know exactly what you get.
+          <span class="ix-tags">NFA · Full Access · Clearly labeled</span></span>
+        <span class="ix-go">↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-wrap">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[06]</i><span class="line"></span>Why Odds Backpack</div>
+    <h2 class="sec-title reveal">The <span class="hl">difference</span></h2>
+    <div class="bento">
+      <div class="bento-card wide reveal">
+        <span class="big">I</span>
+        <div class="feat-num">01 / Signature</div>
+        <div class="feat-title">Instant delivery</div>
+        <div class="feat-desc">Once payment lands, the account comes straight through your ticket — no waiting for days.</div>
+      </div>
+      <div class="bento-card reveal">
+        <span class="big">II</span>
+        <div class="feat-num">02 / Secure</div>
+        <div class="feat-title">Safe checkout</div>
+        <div class="feat-desc">Ticket system on Discord, a structured process. No freestyle deals.</div>
+      </div>
+      <div class="bento-card reveal">
+        <span class="big">III</span>
+        <div class="feat-num">03 / Checked</div>
+        <div class="feat-title">Curated stock</div>
+        <div class="feat-desc">Every account is checked by us. No random grab bag, real quality control.</div>
+      </div>
+      <div class="bento-card wide reveal">
+        <span class="big">IV</span>
+        <div class="feat-num">04 / Support</div>
+        <div class="feat-title">Discord support</div>
+        <div class="feat-desc">Questions go straight through Discord. No forms, no bot loops, real people.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="ablauf" style="background:#080808">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[07]</i><span class="line"></span>How it works</div>
+    <h2 class="sec-title reveal">How it <span class="hl">works</span></h2>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Pick a product</div>
+        <div class="step-desc">Browse above, click any card — the checkout opens right here on the page.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Pay with crypto or Discord</div>
+        <div class="step-desc">Pay on-chain via Coinbase Commerce (BTC, ETH, USDC, SOL, LTC, XRP) or open a Discord ticket for PayPal.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Receive via Discord</div>
+        <div class="step-desc">Once payment confirms, the account details land in your Discord ticket — fast, structured, no waiting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="sec" id="zahlung" style="background:#0a0a0a">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><i>[08]</i><span class="line"></span>Payment methods</div>
+    <h2 class="sec-title reveal"><span class="hl">Payment</span></h2>
+    <div class="pay-row reveal">
+      <div class="pay-pill"><span class="pay-dot"></span>PayPal (Discord)</div>
+      <div class="pay-pill"><span class="pay-dot"></span>Bitcoin</div>
+      <div class="pay-pill"><span class="pay-dot"></span>Ethereum</div>
+      <div class="pay-pill"><span class="pay-dot"></span>USDC</div>
+      <div class="pay-pill"><span class="pay-dot"></span>Solana</div>
+      <div class="pay-pill"><span class="pay-dot"></span>Litecoin</div>
+      <div class="pay-pill"><span class="pay-dot"></span>XRP</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap" style="background:#080808">
+  <div class="cta-inner reveal">
+    <div class="silk" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="cta-title">Odds Backpack</div>
+    <p class="cta-sub">Join the Discord, open a ticket and get started.</p>
+    <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="pill">discord.gg/oddsbackpack <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Odds Backpack</div>
+  <div class="footer-copy">© 2026 Odds Backpack. Sales via Discord.</div>
+  <div class="footer-disc">Odds Backpack is not an official Epic Games product and is not affiliated with Epic Games, Inc. Fortnite is a registered trademark of Epic Games, Inc.</div>
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="handleBackdropClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalProductName">Product</div>
+        <div class="modal-sub">Checkout — Odds Backpack</div>
+      </div>
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- product row -->
+      <div class="co-product">
+        <div>
+          <div class="co-prod-name" id="moProdName">—</div>
+          <div class="co-prod-range" id="moProdRange">Fortnite Account</div>
+        </div>
+        <div class="co-price" id="moProdPrice">€ 0.00</div>
+      </div>
+
+      <!-- step pills -->
+      <div class="co-steps">
+        <div class="co-step-pill active" id="pill1">01 Method</div>
+        <div class="co-step-pill" id="pill2">02 Coin</div>
+        <div class="co-step-pill" id="pill3">03 Pay</div>
+      </div>
+
+      <!-- error box -->
+      <div class="co-error" id="coError"></div>
+
+      <!-- STEP 1: method -->
+      <div id="step1">
+        <span class="co-label">How do you want to pay?</span>
+        <div class="co-methods">
+          <div class="co-method sel" id="mCrypto" onclick="pickMethod('crypto')">
+            ⛓ Crypto<br><small style="font-size:.55rem;opacity:.6">BTC, ETH, USDC, SOL…</small>
+          </div>
+          <div class="co-method" id="mDiscord" onclick="pickMethod('discord')">
+            💬 Discord<br><small style="font-size:.55rem;opacity:.6">PayPal via ticket</small>
+          </div>
+        </div>
+        <div class="co-discord-note" id="discordNote" style="display:none">
+          <strong>PayPal via Discord</strong><br>
+          Open a ticket on our server — we'll send you the PayPal link directly in your ticket. Fast, safe, no detours.
+        </div>
+        <button class="co-btn" id="step1Btn" onclick="goStep2()">Continue →</button>
+      </div>
+
+      <!-- STEP 2: crypto selector -->
+      <div id="step2" style="display:none">
+        <span class="co-label">Select your coin</span>
+        <div class="co-cryptos" id="cryptoGrid">
+          <div class="co-crypto" onclick="pickCrypto('BTC')">₿ BTC</div>
+          <div class="co-crypto" onclick="pickCrypto('ETH')">Ξ ETH</div>
+          <div class="co-crypto" onclick="pickCrypto('USDC')">◎ USDC</div>
+          <div class="co-crypto" onclick="pickCrypto('SOL')">◎ SOL</div>
+          <div class="co-crypto" onclick="pickCrypto('LTC')">Ł LTC</div>
+          <div class="co-crypto" onclick="pickCrypto('XRP')">✕ XRP</div>
+        </div>
+        <div class="co-loading" id="loadingCharge">
+          <div class="co-loading-spin"></div>
+          <div class="co-loading-label">Creating charge…</div>
+        </div>
+        <button class="co-btn ghost" onclick="goBack2to1()" style="margin-top:.8rem">← Back</button>
+      </div>
+
+      <!-- STEP 3: pay -->
+      <div id="step3" style="display:none">
+        <!-- status -->
+        <div class="co-status waiting" id="coStatus">
+          <span class="co-spin"></span>Waiting for payment…
+        </div>
+
+        <!-- detail panel -->
+        <div class="co-detail show" id="coDetail">
+          <div class="co-amount-row">
+            <span class="co-amount-label">Amount</span>
+            <span class="co-amount-val" id="coAmountVal">—</span>
+          </div>
+          <div class="co-addr-row">
+            <div class="co-qr" id="coQrWrap">
+              <img id="coQrImg" src="" alt="QR">
+            </div>
+            <div class="co-addr-block">
+              <span class="co-addr-label">Send to address</span>
+              <div class="co-addr" id="coAddrText">—</div>
+              <button class="co-copy" id="coCopyBtn" onclick="copyAddr()">⧉ Copy address</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- coinbase hosted option -->
+        <div style="margin-bottom:.8rem;text-align:center">
+          <span style="font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#5a5a5a">or</span><br>
+          <button class="co-btn" id="hostedBtn" onclick="openHosted()" style="margin-top:.5rem">Open Coinbase payment page ↗</button>
+        </div>
+
+        <button class="co-btn ghost" onclick="goBack3to2()">← Change coin</button>
+
+        <!-- success -->
+        <div class="co-success" id="coSuccess">
+          <div class="co-success-icon">✓</div>
+          <div class="co-success-title">Payment confirmed!</div>
+          <div class="co-success-desc">Join the Discord and open a ticket — mention your payment and we'll deliver your account credentials there.</div>
+          <a href="https://discord.gg/oddsbackpack" target="_blank" rel="noopener" class="co-btn" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;margin-top:.4rem">Join Discord →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── SCROLL / REVEAL / COUNT-UP ──
+  const scroll = document.getElementById('skinScroll');
+  document.getElementById('scrollLeft').addEventListener('click',()=>scroll.scrollBy({left:-360,behavior:'smooth'}));
+  document.getElementById('scrollRight').addEventListener('click',()=>scroll.scrollBy({left:360,behavior:'smooth'}));
+
+  const st = document.getElementById('statement');
+  (function split(node){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+          const s=document.createElement('span');s.className='w';s.textContent=part;frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1){
+        if(n.classList.contains('hl')){n.classList.add('w');} else split(n);
+      }
+    });
+  })(st);
+  const words=[...st.querySelectorAll('.w')];
+
+  const bar=document.getElementById('progress');
+  function onScroll(){
+    const h=document.documentElement;
+    const p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);
+    bar.style.transform='scaleX('+p+')';
+    const r=st.getBoundingClientRect(),vh=innerHeight;
+    const t=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+    const n=Math.round(t*words.length);
+    words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const co=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; co.unobserve(e.target);
+    const el=e.target,to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0);
+    if(still) return;
+    const t0=performance.now(),dur=1400;
+    (function tick(t){
+      const k=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-k,3));
+      el.textContent=v.toFixed(dec);
+      if(k<1) requestAnimationFrame(tick);
+    })(t0);
+  }),{threshold:.6});
+  document.querySelectorAll('.count').forEach(el=>co.observe(el));
+
+  // keyboard close
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') closeCheckout()});
+</script>
+
+<script>
+  // ── CHECKOUT STATE ──
+  let curProduct = { name:'', price:'0.00' };
+  let payMethod = 'crypto';     // 'crypto' | 'discord'
+  let selCrypto = null;         // 'BTC' | 'ETH' | ...
+  let activeChargeId = null;
+  let activeChargeCode = null;
+  let activeHostedUrl = null;
+  let pollTimer = null;
+
+  // ── OPEN / CLOSE ──
+  function openCheckout(name, price) {
+    curProduct = { name, price };
+    document.getElementById('modalProductName').textContent = name;
+    document.getElementById('moProdName').textContent = name;
+    document.getElementById('moProdRange').textContent = 'Fortnite Account';
+    document.getElementById('moProdPrice').textContent = '€ ' + parseFloat(price).toFixed(2);
+    resetModal();
+    document.getElementById('modalBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+    clearInterval(pollTimer);
+  }
+
+  function handleBackdropClick(e) {
+    if (e.target === document.getElementById('modalBackdrop')) closeCheckout();
+  }
+
+  function resetModal() {
+    clearInterval(pollTimer);
+    activeChargeId = activeChargeCode = activeHostedUrl = null;
+    selCrypto = null;
+    payMethod = 'crypto';
+
+    // reset step pills
+    setPills(1);
+    // reset method buttons
+    document.getElementById('mCrypto').classList.add('sel');
+    document.getElementById('mDiscord').classList.remove('sel');
+    document.getElementById('discordNote').style.display = 'none';
+    document.getElementById('step1Btn').textContent = 'Continue →';
+    document.getElementById('step1Btn').onclick = goStep2;
+
+    // show step 1 only
+    document.getElementById('step1').style.display = '';
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step3').style.display = 'none';
+
+    // clear crypto selection
+    document.querySelectorAll('.co-crypto').forEach(el=>el.classList.remove('sel'));
+    document.getElementById('loadingCharge').classList.remove('show');
+
+    // reset status + success
+    setStatus('waiting','Waiting for payment…');
+    document.getElementById('coSuccess').classList.remove('show');
+    document.getElementById('coDetail').classList.add('show');
+
+    hideError();
+  }
+
+  // ── STEP PILLS ──
+  function setPills(active) {
+    [1,2,3].forEach(i=>{
+      document.getElementById('pill'+i).classList.toggle('active',i===active);
+    });
+  }
+
+  // ── METHOD PICK ──
+  function pickMethod(m) {
+    payMethod = m;
+    document.getElementById('mCrypto').classList.toggle('sel', m==='crypto');
+    document.getElementById('mDiscord').classList.toggle('sel', m==='discord');
+    if (m==='discord') {
+      document.getElementById('discordNote').style.display = '';
+      document.getElementById('step1Btn').textContent = 'Open Discord →';
+      document.getElementById('step1Btn').onclick = ()=>{ window.open('https://discord.gg/oddsbackpack','_blank'); closeCheckout(); };
+    } else {
+      document.getElementById('discordNote').style.display = 'none';
+      document.getElementById('step1Btn').textContent = 'Continue →';
+      document.getElementById('step1Btn').onclick = goStep2;
+    }
+  }
+
+  // ── STEP 1 → 2 ──
+  function goStep2() {
+    if (payMethod === 'discord') {
+      window.open('https://discord.gg/oddsbackpack','_blank');
+      closeCheckout();
+      return;
+    }
+    document.getElementById('step1').style.display = 'none';
+    document.getElementById('step2').style.display = '';
+    document.getElementById('step3').style.display = 'none';
+    setPills(2);
+    hideError();
+  }
+
+  function goBack2to1() {
+    document.getElementById('step1').style.display = '';
+    document.getElementById('step2').style.display = 'none';
+    setPills(1);
+    hideError();
+  }
+
+  function goBack3to2() {
+    clearInterval(pollTimer);
+    document.getElementById('step2').style.display = '';
+    document.getElementById('step3').style.display = 'none';
+    setPills(2);
+    // un-select coin
+    document.querySelectorAll('.co-crypto').forEach(el=>el.classList.remove('sel'));
+    hideError();
+  }
+
+  // ── CRYPTO PICK → CREATE CHARGE ──
+  async function pickCrypto(sym) {
+    if (selCrypto === sym) return; // debounce double-click
+    selCrypto = sym;
+    document.querySelectorAll('.co-crypto').forEach(el=>el.classList.remove('sel'));
+    const clicked = [...document.querySelectorAll('.co-crypto')].find(el=>el.textContent.includes(sym));
+    if (clicked) clicked.classList.add('sel');
+
+    document.getElementById('loadingCharge').classList.add('show');
+    hideError();
+
+    try {
+      const res = await fetch('/api/create-charge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productName: curProduct.name,
+          priceEur: parseFloat(curProduct.price),
+          currency: sym
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to create charge');
+
+      activeChargeId = data.chargeId;
+      activeChargeCode = data.chargeCode;
+      activeHostedUrl = data.hostedUrl;
+
+      // extract address + amount
+      const symLow = sym.toLowerCase();
+      const amount = data.pricing?.[symLow]?.amount || data.cryptoAmount || '—';
+      const address = data.addresses?.[symLow] || data.cryptoAddress || '—';
+
+      document.getElementById('coAmountVal').textContent = amount + ' ' + sym;
+      document.getElementById('coAddrText').textContent = address;
+
+      // QR code via Google Charts
+      const qrUrl = 'https://chart.googleapis.com/chart?chs=200x200&cht=qr&choe=UTF-8&chl=' + encodeURIComponent(address);
+      document.getElementById('coQrImg').src = qrUrl;
+
+      document.getElementById('loadingCharge').classList.remove('show');
+
+      // go to step 3
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = '';
+      setPills(3);
+
+      setStatus('waiting', '<span class="co-spin"></span>Waiting for payment…');
+      startPolling();
+
+    } catch (err) {
+      document.getElementById('loadingCharge').classList.remove('show');
+      selCrypto = null;
+      showError(err.message || 'Something went wrong — try again or use Discord.');
+    }
+  }
+
+  // ── OPEN COINBASE HOSTED PAGE ──
+  function openHosted() {
+    if (activeHostedUrl) window.open(activeHostedUrl, '_blank');
+  }
+
+  // ── COPY ADDRESS ──
+  function copyAddr() {
+    const addr = document.getElementById('coAddrText').textContent;
+    navigator.clipboard.writeText(addr).then(()=>{
+      const btn = document.getElementById('coCopyBtn');
+      btn.textContent = '✓ Copied';
+      btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent = '⧉ Copy address'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // ── POLLING ──
+  function startPolling() {
+    clearInterval(pollTimer);
+    const id = activeChargeId || activeChargeCode;
+    if (!id) return;
+    pollTimer = setInterval(async ()=>{
+      try {
+        const res = await fetch('/api/charge-status?id=' + encodeURIComponent(id));
+        const data = await res.json();
+        if (data.confirmed) {
+          clearInterval(pollTimer);
+          showSuccess();
+        } else if (data.failed) {
+          clearInterval(pollTimer);
+          setStatus('failed', 'Payment failed or expired. Please try again.');
+        } else if (data.status === 'PENDING') {
+          setStatus('pending', '<span class="co-spin"></span>Payment detected — confirming on-chain…');
+        }
+      } catch(_) { /* network blip, keep polling */ }
+    }, 5000);
+  }
+
+  // ── SUCCESS ──
+  function showSuccess() {
+    setStatus('confirmed', '✓ Payment confirmed!');
+    document.getElementById('coDetail').classList.remove('show');
+    document.getElementById('hostedBtn').style.display = 'none';
+    document.querySelectorAll('#step3 .co-btn.ghost').forEach(b=>b.style.display='none');
+    document.getElementById('coSuccess').classList.add('show');
+  }
+
+  // ── STATUS ──
+  function setStatus(type, html) {
+    const el = document.getElementById('coStatus');
+    el.className = 'co-status ' + type;
+    el.innerHTML = html;
+  }
+
+  // ── ERROR ──
+  function showError(msg) {
+    const el = document.getElementById('coError');
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+  function hideError() {
+    document.getElementById('coError').classList.remove('show');
+  }
+</script>
+
+</body>
+</html>

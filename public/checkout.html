@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Odds Backpack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#060606;--bg2:#0d0d0d;--surface:#111;--surface2:#161616;
+    --border:#222;--border-h:#363636;--text:#e8e8e8;--muted:#666;--muted2:#444;
+    --chrome:linear-gradient(175deg,#fff 0%,#e0e0e0 15%,#aaa 35%,#eee 50%,#888 65%,#ddd 80%,#fff 100%);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+  ::selection{background:rgba(200,200,200,0.1);color:#fff}
+  ::-webkit-scrollbar{width:3px;background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+  @keyframes shimmer{0%{left:-100%}100%{left:150%}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:rgba(6,6,6,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'UnifrakturMaguntia',serif;font-size:1.25rem;color:var(--text);text-decoration:none}
+.nav-back{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:color 0.2s}
+.nav-back:hover{color:var(--text)}
+.nav-back svg{width:14px;height:14px}
+</style>
+<nav>
+  <a href="https://discord.gg/oddsbackpack" class="nav-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    Shop
+  </a>
+  <a href="#" class="nav-logo">Odds Backpack</a>
+  <div style="width:80px"></div>
+</nav>
+
+<style>
+.checkout-wrap{max-width:1100px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:1fr 420px;gap:32px}
+@media(max-width:820px){.checkout-wrap{grid-template-columns:1fr;padding:32px 16px 60px}}
+.steps{display:flex;align-items:center;gap:0;margin-bottom:40px}
+.step{display:flex;align-items:center;gap:10px;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.step.active{color:var(--text)}
+.step-num{width:24px;height:24px;border-radius:50%;border:1px solid var(--border-h);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:600}
+.step.active .step-num{border-color:rgba(200,200,200,0.4);background:rgba(200,200,200,0.06);color:var(--text)}
+.step-sep{width:32px;height:1px;background:var(--border);margin:0 12px}
+.section-title{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.full{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.field input{background:var(--surface);border:1px solid var(--border);border-radius:3px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.9rem;padding:12px 14px;outline:none;transition:border-color 0.2s}
+.field input::placeholder{color:var(--muted2)}
+.field input:focus{border-color:var(--border-h)}
+.account-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:500px){.account-cards{grid-template-columns:1fr}}
+.account-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:18px;cursor:pointer;transition:all 0.2s;position:relative;user-select:none}
+.account-card:hover{border-color:var(--border-h)}
+.account-card.selected{border-color:rgba(200,200,200,0.35);background:rgba(200,200,200,0.03)}
+.account-card.selected::after{content:'✓';position:absolute;top:12px;right:14px;font-size:0.8rem;color:rgba(200,200,200,0.6)}
+.ac-tier{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ac-name{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.ac-skins{font-size:0.75rem;color:var(--muted);margin-bottom:12px}
+.ac-price{font-size:1.4rem;font-weight:700;color:var(--text)}
+.ac-price span{font-size:0.75rem;font-weight:400;color:var(--muted);margin-left:2px}
+.ac-badge{display:inline-block;padding:3px 8px;border-radius:2px;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;background:rgba(200,200,200,0.08);color:rgba(200,200,200,0.5);border:1px solid rgba(200,200,200,0.1)}
+</style>
+
+<div class="checkout-wrap">
+  <!-- LEFT: FORM -->
+  <div>
+    <div class="steps">
+      <div class="step active"><div class="step-num">1</div>Kontakt</div>
+      <div class="step-sep"></div>
+      <div class="step active"><div class="step-num">2</div>Account</div>
+      <div class="step-sep"></div>
+      <div class="step"><div class="step-num">3</div>Zahlung</div>
+    </div>
+
+    <div style="margin-bottom:32px">
+      <div class="section-title">Kontaktdaten</div>
+      <div class="form-row">
+        <div class="field"><label>Vorname</label><input type="text" placeholder="Max" id="fn"></div>
+        <div class="field"><label>Nachname</label><input type="text" placeholder="Mustermann" id="ln"></div>
+      </div>
+      <div class="form-row full">
+        <div class="field"><label>E-Mail</label><input type="email" placeholder="deine@email.de" id="email"></div>
+      </div>
+      <div class="form-row full">
+        <div class="field"><label>Discord (optional)</label><input type="text" placeholder="dein_discord_name" id="discord"></div>
+      </div>
+    </div>
+
+    <div class="section-title">Account auswählen</div>
+    <div class="account-cards" id="accountCards">
+      <div class="account-card selected" data-id="starter" data-price="9.99" data-name="Starter" onclick="selectCard(this)">
+        <div class="ac-tier">Einsteiger</div>
+        <div class="ac-name">Starter Account</div>
+        <div class="ac-skins">3–5 Skins • 500–1500 V-Bucks</div>
+        <div class="ac-price">€9.99 <span>EUR</span></div>
+      </div>
+      <div class="account-card" data-id="rare" data-price="24.99" data-name="Rare" onclick="selectCard(this)">
+        <div class="ac-tier">Beliebt</div>
+        <div class="ac-name">Rare Account</div>
+        <div class="ac-skins">8–15 Skins • Seltene Cosmetics</div>
+        <div class="ac-price">€24.99 <span>EUR</span></div>
+        <br><span class="ac-badge">Top Seller</span>
+      </div>
+      <div class="account-card" data-id="og" data-price="49.99" data-name="OG" onclick="selectCard(this)">
+        <div class="ac-tier">OG</div>
+        <div class="ac-name">OG Account</div>
+        <div class="ac-skins">OG Skins • Black Knight etc.</div>
+        <div class="ac-price">€49.99 <span>EUR</span></div>
+      </div>
+      <div class="account-card" data-id="custom" data-price="0" data-name="Custom" onclick="selectCard(this)">
+        <div class="ac-tier">Premium</div>
+        <div class="ac-name">Custom Anfrage</div>
+        <div class="ac-skins">Specific Skins auf Anfrage</div>
+        <div class="ac-price">— <span>EUR</span></div>
+      </div>
+    </div>
+
+    <div id="customNote" style="display:none;margin-top:12px">
+      <div class="field">
+        <label>Welche Skins suchst du?</label>
+        <input type="text" placeholder="z.B. Renegade Raider, Travis Scott..." id="customSkins">
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SUMMARY + PAY -->
+  <div>
+    <style>
+    .summary-box{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:28px;position:sticky;top:88px}
+    .summary-title{font-family:'UnifrakturMaguntia',serif;font-size:1.3rem;color:var(--text);margin-bottom:24px}
+    .summary-line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:0.85rem}
+    .summary-line .label{color:var(--muted)}
+    .summary-line .val{color:var(--text);font-weight:500}
+    .summary-total{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0;margin-top:4px;border-top:1px solid var(--border-h)}
+    .summary-total .label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+    .summary-total .val{font-size:1.6rem;font-weight:700;color:var(--text)}
+    .pay-methods{display:flex;gap:8px;margin:20px 0 16px;flex-wrap:wrap}
+    .pay-method{flex:1;min-width:80px;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:10px 8px;text-align:center;cursor:pointer;transition:all 0.2s;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+    .pay-method:hover{border-color:var(--border-h);color:var(--text)}
+    .pay-method.active{border-color:rgba(200,200,200,0.4);color:var(--text);background:rgba(200,200,200,0.04)}
+    .pay-method .icon{font-size:1.1rem;display:block;margin-bottom:4px}
+    .btn-pay{width:100%;padding:16px;background:transparent;border:1px solid rgba(200,200,200,0.3);border-radius:3px;color:var(--text);font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
+    .btn-pay:hover:not(:disabled){border-color:rgba(200,200,200,0.6);box-shadow:0 0 28px rgba(200,200,200,0.07)}
+    .btn-pay:disabled{opacity:0.4;cursor:not-allowed}
+    .btn-pay .shimmer{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.05),transparent);pointer-events:none;animation:shimmer 2.5s ease-in-out infinite}
+    .security-note{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:0.72rem;color:var(--muted);letter-spacing:0.03em}
+    .security-note svg{width:12px;height:12px;flex-shrink:0;opacity:0.5}
+    </style>
+    <div class="summary-box">
+      <div class="summary-title">Deine Bestellung</div>
+      <div class="summary-line"><span class="label">Account</span><span class="val" id="summaryAccount">Starter Account</span></div>
+      <div class="summary-line"><span class="label">Lieferzeit</span><span class="val">≤ 24 Stunden</span></div>
+      <div class="summary-line"><span class="label">Zahlungsart</span><span class="val" id="summaryMethod">Crypto</span></div>
+      <div class="summary-total">
+        <span class="label">Gesamt</span>
+        <span class="val" id="summaryPrice">€9.99</span>
+      </div>
+      <div style="margin-top:20px;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Zahlungsart</div>
+      <div class="pay-methods">
+        <div class="pay-method active" data-method="crypto" onclick="selectMethod(this)"><span class="icon">₿</span>Crypto</div>
+        <div class="pay-method" data-method="paypal" onclick="selectMethod(this)"><span class="icon">𝐏</span>PayPal</div>
+        <div class="pay-method" data-method="klarna" onclick="selectMethod(this)"><span class="icon">K</span>Klarna</div>
+      </div>
+      <button class="btn-pay" id="payBtn" onclick="openPayment()">
+        <div class="shimmer"></div>
+        Jetzt bezahlen
+      </button>
+      <div class="security-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        SSL-verschlüsselt · Lieferung nach Zahlungsbestätigung
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<style>
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--border-h);border-radius:6px;width:100%;max-width:480px;padding:32px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;line-height:1;padding:4px 8px}
+.modal-close:hover{color:var(--text)}
+.modal-logo{font-family:'UnifrakturMaguntia',serif;font-size:1.1rem;margin-bottom:24px;color:var(--text)}
+.modal-amount{font-size:2.5rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.modal-desc{font-size:0.8rem;color:var(--muted);margin-bottom:28px}
+.coinbase-btn{width:100%;padding:15px;background:#0052ff;border:none;border-radius:4px;color:#fff;font-family:'Inter',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:opacity 0.2s;letter-spacing:0.03em;position:relative}
+.coinbase-btn:hover:not(:disabled){opacity:0.9}
+.coinbase-btn:disabled{opacity:0.6;cursor:not-allowed}
+.coinbase-note{margin-top:12px;font-size:0.72rem;color:var(--muted);text-align:center;line-height:1.5}
+.or-sep{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted2);font-size:0.72rem}
+.or-sep::before,.or-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.crypto-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.crypto-opt{padding:10px 6px;background:var(--surface);border:1px solid var(--border);border-radius:3px;text-align:center;cursor:pointer;transition:all 0.2s;font-size:0.72rem;color:var(--muted)}
+.crypto-opt:hover{border-color:var(--border-h);color:var(--text)}
+.crypto-opt .sym{font-size:1rem;display:block;margin-bottom:3px}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
+.err-msg{background:rgba(255,60,60,0.08);border:1px solid rgba(255,60,60,0.2);border-radius:3px;padding:12px 14px;font-size:0.78rem;color:#ff7070;margin-top:12px;line-height:1.5}
+/* Crypto address screen */
+.addr-box{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:12px 14px;font-size:0.72rem;font-family:monospace;color:var(--text);word-break:break-all;position:relative;margin-bottom:16px}
+.copy-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--border);border-radius:2px;color:var(--muted);cursor:pointer;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;padding:3px 7px;transition:all 0.2s}
+.copy-btn:hover{color:var(--text);border-color:var(--border-h)}
+/* Success */
+.success-screen{text-align:center;padding:20px 0}
+.success-icon{font-size:3rem;margin-bottom:16px}
+.success-title{font-family:'UnifrakturMaguntia',serif;font-size:1.8rem;color:var(--text);margin-bottom:8px}
+.success-sub{font-size:0.85rem;color:var(--muted);line-height:1.6}
+</style>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- Main: pick method -->
+    <div id="mainModal">
+      <div class="modal-logo">Odds Backpack</div>
+      <div class="modal-amount" id="modalAmount">€9.99</div>
+      <div class="modal-desc" id="modalDesc">Starter Account — Sofortlieferung nach Bestätigung</div>
+
+      <div class="crypto-options">
+        <div class="crypto-opt" onclick="selectCrypto('BTC')"><span class="sym">₿</span>Bitcoin</div>
+        <div class="crypto-opt" onclick="selectCrypto('ETH')"><span class="sym">Ξ</span>Ethereum</div>
+        <div class="crypto-opt" onclick="selectCrypto('USDC')"><span class="sym">$</span>USDC</div>
+        <div class="crypto-opt" onclick="selectCrypto('LTC')"><span class="sym">Ł</span>Litecoin</div>
+        <div class="crypto-opt" onclick="selectCrypto('XRP')"><span class="sym">✕</span>XRP</div>
+        <div class="crypto-opt" onclick="selectCrypto('SOL')"><span class="sym">◎</span>Solana</div>
+      </div>
+
+      <div class="or-sep">oder</div>
+
+      <button class="coinbase-btn" id="hostedBtn" onclick="openCoinbaseHosted()">
+        Mit Coinbase Commerce bezahlen
+      </button>
+      <div id="hostedErr"></div>
+      <div class="coinbase-note">
+        Du wirst sicher zu Coinbase Commerce weitergeleitet.<br>
+        Nach Zahlungsbestätigung erhältst du deine Account-Daten per E-Mail.
+      </div>
+    </div>
+
+    <!-- Crypto address screen -->
+    <div id="cryptoScreen" style="display:none">
+      <button style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.8rem;margin-bottom:20px;padding:0;letter-spacing:0.06em" onclick="showMainModal()">← Zurück</button>
+
+      <div id="cryptoLoadingState" style="text-align:center;padding:40px 0">
+        <div class="spinner" style="width:28px;height:28px;margin:0 auto 16px;display:block"></div>
+        <div style="font-size:0.8rem;color:var(--muted)">Erstelle Zahlungsadresse…</div>
+      </div>
+
+      <div id="cryptoReadyState" style="display:none">
+        <div style="font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px" id="cryptoLabel">Bitcoin senden</div>
+        <div style="font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:20px" id="cryptoAmount">0.00024 BTC</div>
+
+        <!-- QR -->
+        <div style="margin:0 auto 20px;text-align:center" id="qrWrap">
+          <canvas id="qrCanvas" width="180" height="180" style="border-radius:4px;background:#fff;padding:8px;display:block;margin:0 auto"></canvas>
+        </div>
+
+        <div style="color:var(--muted);font-size:0.72rem;margin-bottom:6px">Sende <strong style="color:var(--text)" id="cryptoExactLabel">exakt diesen Betrag</strong> an:</div>
+        <div class="addr-box" id="cryptoAddress">
+          —
+          <button class="copy-btn" onclick="copyAddress()" id="copyBtn">Copy</button>
+        </div>
+
+        <div style="font-size:0.72rem;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:20px">
+          Zahlung wird nach 1 Bestätigung automatisch erkannt.
+        </div>
+
+        <!-- Polling indicator -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.72rem;color:var(--muted)" id="pollIndicator">
+          <div style="width:7px;height:7px;border-radius:50%;background:#3a3;animation:pulse 1.5s ease-in-out infinite"></div>
+          Warte auf Zahlung…
+        </div>
+        <div id="cryptoErr"></div>
+      </div>
+
+      <div id="cryptoErrState" style="display:none;text-align:center;padding:40px 0">
+        <div style="font-size:0.85rem;color:#ff7070;margin-bottom:16px" id="cryptoErrMsg">Fehler beim Erstellen der Zahlungsadresse.</div>
+        <button onclick="showMainModal()" style="background:none;border:1px solid var(--border);color:var(--muted);border-radius:3px;padding:10px 20px;cursor:pointer;font-size:0.8rem">Zurück</button>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div id="successScreen" style="display:none">
+      <div class="success-screen">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Zahlung eingegangen</div>
+        <div class="success-sub">
+          Zahlung bestätigt. Du erhältst die Account-Daten in Kürze an<br>
+          <strong id="successEmail" style="color:var(--text)">deine E-Mail</strong>.<br><br>
+          Bei Fragen: <a href="https://discord.gg/oddsbackpack" style="color:var(--text)">Discord</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── Config ──────────────────────────────────────
+// When deployed on Netlify, calls go to /api/* which rewrites to /.netlify/functions/*
+// When running locally with netlify dev, same paths work
+const API = '';  // relative — works on any host
+
+// ─── State ───────────────────────────────────────
+let selectedAccount = { id:'starter', price:9.99, name:'Starter Account' };
+let selectedPayMethod = 'crypto';
+let selectedCryptoType = null;
+let activeChargeId = null;
+let activeChargeCode = null;
+let pollTimer = null;
+
+// Crypto display labels
+const cryptoLabels = { BTC:'Bitcoin',ETH:'Ethereum',USDC:'USDC',LTC:'Litecoin',XRP:'XRP',SOL:'Solana' };
+
+// ─── Account selection ────────────────────────────
+function selectCard(el){
+  document.querySelectorAll('.account-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  const id    = el.dataset.id;
+  const price = parseFloat(el.dataset.price);
+  const name  = el.dataset.name + ' Account';
+  selectedAccount = { id, price, name };
+  document.getElementById('summaryAccount').textContent = name;
+  document.getElementById('summaryPrice').textContent = price > 0 ? '€'+price.toFixed(2) : '—';
+  document.getElementById('customNote').style.display = id==='custom'?'block':'none';
+  updateModalAmount();
+}
+
+function selectMethod(el){
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+  selectedPayMethod = el.dataset.method;
+  document.getElementById('summaryMethod').textContent = el.textContent.trim();
+}
+
+// ─── Modal ────────────────────────────────────────
+function openPayment(){
+  if(!validateForm()) return;
+  updateModalAmount();
+  if(selectedPayMethod !== 'crypto'){
+    // PayPal/Klarna → Discord
+    window.open('https://discord.gg/oddsbackpack','_blank');
+    return;
+  }
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+  clearInterval(pollTimer);
+  showMainModal();
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+
+function validateForm(){
+  const email = document.getElementById('email').value.trim();
+  if(!email || !email.includes('@')){
+    const el = document.getElementById('email');
+    el.style.borderColor='rgba(255,80,80,0.5)';
+    el.focus();
+    setTimeout(()=>el.style.borderColor='',2000);
+    return false;
+  }
+  return true;
+}
+
+function updateModalAmount(){
+  const price = selectedAccount.price;
+  document.getElementById('modalAmount').textContent = price>0 ? '€'+price.toFixed(2) : 'Preis nach Anfrage';
+  document.getElementById('modalDesc').textContent = selectedAccount.name + ' — Sofortlieferung nach Bestätigung';
+}
+
+function showMainModal(){
+  document.getElementById('mainModal').style.display='';
+  document.getElementById('cryptoScreen').style.display='none';
+  document.getElementById('successScreen').style.display='none';
+  clearInterval(pollTimer);
+}
+
+// ─── Coinbase hosted URL (button in modal) ────────
+async function openCoinbaseHosted(){
+  const btn = document.getElementById('hostedBtn');
+  const errEl = document.getElementById('hostedErr');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Verbinde…';
+  errEl.innerHTML = '';
+
+  try{
+    const payload = {
+      accountType: selectedAccount.name,
+      accountName: selectedAccount.id==='custom' ? (document.getElementById('customSkins').value||'').trim() : '',
+      priceEur: selectedAccount.price,
+    };
+    const res = await fetch(API+'/api/create-charge',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if(!res.ok || !data.hostedUrl){
+      throw new Error(data.error || 'Unbekannter Fehler');
+    }
+
+    // Store for polling after they come back
+    activeChargeId   = data.chargeId;
+    activeChargeCode = data.chargeCode;
+
+    // Open Coinbase Commerce hosted page
+    window.open(data.hostedUrl,'_blank');
+
+    // Start polling in background — user will confirm in Coinbase tab
+    startPolling();
+
+    btn.textContent = 'Bezahlung in externem Tab geöffnet ↗';
+    btn.disabled = false;
+  }catch(err){
+    errEl.innerHTML = `<div class="err-msg">Fehler: ${err.message}</div>`;
+    btn.disabled = false;
+    btn.innerHTML = 'Mit Coinbase Commerce bezahlen';
+  }
+}
+
+// ─── Crypto direct address ────────────────────────
+async function selectCrypto(sym){
+  selectedCryptoType = sym;
+
+  document.getElementById('mainModal').style.display='none';
+  document.getElementById('cryptoScreen').style.display='';
+  document.getElementById('cryptoLoadingState').style.display='';
+  document.getElementById('cryptoReadyState').style.display='none';
+  document.getElementById('cryptoErrState').style.display='none';
+
+  try{
+    const payload = {
+      accountType: selectedAccount.name,
+      accountName: selectedAccount.id==='custom' ? (document.getElementById('customSkins').value||'').trim() : '',
+      priceEur: selectedAccount.price,
+      currency: sym,
+    };
+    const res = await fetch(API+'/api/create-charge',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if(!res.ok) throw new Error(data.error||'API-Fehler');
+
+    activeChargeId   = data.chargeId;
+    activeChargeCode = data.chargeCode;
+
+    // Extract amount + address from Coinbase pricing/addresses
+    // Coinbase keys are lowercase (btc, eth, usdc...)
+    const symLower = sym.toLowerCase();
+    const pricingEntry = data.pricing?.[symLower];
+    const address = data.addresses?.[symLower];
+    const amount  = pricingEntry?.amount || '—';
+
+    document.getElementById('cryptoLabel').textContent = cryptoLabels[sym]+' senden';
+    document.getElementById('cryptoAmount').textContent = amount+' '+sym;
+    document.getElementById('cryptoExactLabel').textContent = amount+' '+sym;
+    document.getElementById('cryptoAddress').childNodes[0].textContent = address || '—';
+
+    // QR code
+    if(address) drawQR(address);
+
+    document.getElementById('cryptoLoadingState').style.display='none';
+    document.getElementById('cryptoReadyState').style.display='';
+
+    startPolling();
+  }catch(err){
+    document.getElementById('cryptoLoadingState').style.display='none';
+    document.getElementById('cryptoErrMsg').textContent = 'Fehler: '+err.message;
+    document.getElementById('cryptoErrState').style.display='';
+  }
+}
+
+// ─── Polling ──────────────────────────────────────
+function startPolling(){
+  clearInterval(pollTimer);
+  if(!activeChargeId && !activeChargeCode) return;
+  const id = activeChargeId || activeChargeCode;
+  pollTimer = setInterval(async()=>{
+    try{
+      const res = await fetch(API+'/api/charge-status?id='+encodeURIComponent(id));
+      const data = await res.json();
+      if(data.confirmed){
+        clearInterval(pollTimer);
+        showSuccess();
+      } else if(data.failed){
+        clearInterval(pollTimer);
+        // Show error but don't close — let user retry
+        const errEl = document.getElementById('cryptoErr') || document.getElementById('hostedErr');
+        if(errEl) errEl.innerHTML = '<div class="err-msg">Zahlung fehlgeschlagen oder abgelaufen. Starte neu.</div>';
+      }
+    }catch(e){
+      // Network error during poll — silent, keep trying
+    }
+  }, 5000);
+}
+
+function showSuccess(){
+  clearInterval(pollTimer);
+  const email = document.getElementById('email').value.trim();
+  document.getElementById('successEmail').textContent = email || 'deine E-Mail';
+  document.getElementById('mainModal').style.display='none';
+  document.getElementById('cryptoScreen').style.display='none';
+  document.getElementById('successScreen').style.display='';
+}
+
+// ─── Copy address ─────────────────────────────────
+function copyAddress(){
+  const addrEl = document.getElementById('cryptoAddress');
+  const addr = addrEl.childNodes[0]?.textContent?.trim() || '';
+  if(!addr || addr==='—') return;
+  navigator.clipboard.writeText(addr).catch(()=>{});
+  const btn = document.getElementById('copyBtn');
+  btn.textContent='✓';
+  setTimeout(()=>btn.textContent='Copy',2000);
+}
+
+// ─── QR Code (pure JS, no library) ───────────────
+// Simple URL-based QR using Google Charts API
+// In production can swap for qrcode.js for offline support
+function drawQR(address){
+  const canvas = document.getElementById('qrCanvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  const url = 'https://chart.googleapis.com/chart?chs=180x180&cht=qr&chl='+encodeURIComponent(address)+'&choe=UTF-8';
+  img.crossOrigin = 'anonymous';
+  img.onload = ()=>{ ctx.drawImage(img,0,0,180,180); };
+  img.onerror = ()=>{
+    // Fallback: draw address as text
+    ctx.fillStyle='#111';
+    ctx.fillRect(0,0,180,180);
+    ctx.fillStyle='#666';
+    ctx.font='10px monospace';
+    ctx.textAlign='center';
+    ctx.fillText('QR: Adresse oben kopieren',90,90);
+  };
+  img.src = url;
+}
+</script>
+</body>
+</html>
