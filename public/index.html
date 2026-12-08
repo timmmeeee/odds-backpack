@@ -307,14 +307,22 @@
   </style>
 
   <style>
+    /* ── CATEGORY FILTER ── */
+    .cat-filter{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+    .cat-btn{background:#0f0f0f;border:1px solid #232323;border-radius:999px;padding:.55rem 1.2rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+    .cat-btn:hover{border-color:#3a3a3a;color:var(--text)}
+    .cat-btn.active{background:#1a1a1a;border-color:#888;color:#fff}
+
     /* ── PREMIUM SKINS ── */
-    .premium-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+    .premium-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:0}
     .premium-card{background:#0f0f0f;border:1px solid #232323;border-radius:14px;padding:1.2rem 1rem;cursor:pointer;transition:border-color .25s,transform .25s;text-align:left;overflow:hidden}
     .premium-card:hover{border-color:#4a4a4a;transform:translateY(-3px)}
     .premium-card:hover .premium-img{transform:scale(1.04)}
+    .premium-card.hidden{display:none}
     .premium-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;margin-bottom:.8rem;transition:transform .35s ease}
     .premium-name{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem;line-height:1.3}
     .premium-price{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.02em}
+    .cat-empty{display:none;grid-column:1/-1;padding:2rem 0;color:var(--silver);font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
 
     /* ── FAQ ── */
     .faq-list{display:flex;flex-direction:column;gap:.6rem;margin-top:2rem}
@@ -654,124 +662,163 @@
   </div>
 </section>
 
-<!-- PREMIUM SKINS -->
-<section class="sec" style="background:#0a0a0a">
+<!-- SHOP -->
+<section class="sec" id="shop-section" style="background:#0a0a0a">
   <div class="sec-inner">
     <div class="sec-label reveal"><i>[03]</i><span class="line"></span>Product line</div>
-    <h2 class="sec-title reveal">Premium <span class="hl">Skins</span></h2>
-    <p class="sec-desc reveal">Rare and exclusive skins — single accounts with specific cosmetics. OG, grail-tier, collector pieces.</p>
-    <div class="premium-grid reveal">
-      <div class="premium-card" onclick="openCheckout('Black Knight','25.00')">
+    <h2 class="sec-title reveal">Our <span class="hl">Shop</span></h2>
+    <p class="sec-desc reveal">Filter by category — skins, mystery backpacks, skin packs, pickaxes &amp; gliders, or V-Bucks accounts.</p>
+    <div class="cat-filter reveal">
+      <button class="cat-btn active" data-filter="all">All</button>
+      <button class="cat-btn" data-filter="skins">Skins</button>
+      <button class="cat-btn" data-filter="mystery">Mystery Backpacks</button>
+      <button class="cat-btn" data-filter="skinpacks">Skin Packs</button>
+      <button class="cat-btn" data-filter="pickaxes">Pickaxes &amp; Gliders</button>
+      <button class="cat-btn" data-filter="vbucks">V-Bucks</button>
+    </div>
+    <div class="premium-grid reveal" id="shop-grid">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Black Knight','25.00')">
         <img class="premium-img" src="images/black-knight.png" alt="Black Knight skin">
         <div class="premium-name">Black Knight</div>
         <div class="premium-price">€ 25.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Kratos','20.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Kratos','20.00')">
         <img class="premium-img" src="images/kratos.png" alt="Kratos skin">
         <div class="premium-name">Kratos</div>
         <div class="premium-price">€ 20.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Galaxy Skin','20.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Galaxy Skin','20.00')">
         <img class="premium-img" src="images/galaxy.png" alt="Galaxy skin">
         <div class="premium-name">Galaxy</div>
         <div class="premium-price">€ 20.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Sparkle Specialist','20.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Sparkle Specialist','20.00')">
         <img class="premium-img" src="images/sparkle-specialist.png" alt="Sparkle Specialist skin">
         <div class="premium-name">Sparkle Specialist</div>
         <div class="premium-price">€ 20.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Glow Skin','15.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Glow Skin','15.00')">
         <div class="premium-name">Glow</div>
         <div class="premium-price">€ 15.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Rogue Spider Knight','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Rogue Spider Knight','10.00')">
         <div class="premium-name">Rogue Spider Knight</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Royale Bomber','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Royale Bomber','10.00')">
         <div class="premium-name">Royale Bomber</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Mega Bundle','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Mega Bundle','10.00')">
         <div class="premium-name">Mega Bundle</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Blue Squire','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Blue Squire','5.00')">
         <div class="premium-name">Blue Squire</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Neo Versa','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Neo Versa','5.00')">
         <div class="premium-name">Neo Versa</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('The Reaper','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('The Reaper','10.00')">
         <div class="premium-name">The Reaper</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Psycho Bandit','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Psycho Bandit','5.00')">
         <div class="premium-name">Psycho Bandit</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Elite Agent','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Elite Agent','10.00')">
         <div class="premium-name">Elite Agent</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Dark Voyager','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Dark Voyager','10.00')">
         <div class="premium-name">Dark Voyager</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Trailblazer','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Trailblazer','5.00')">
         <div class="premium-name">Trailblazer</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Omega','10.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Omega','10.00')">
         <div class="premium-name">Omega</div>
         <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Lara Croft','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Lara Croft','5.00')">
         <div class="premium-name">Lara Croft</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Mako Skin','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Mako Skin','5.00')">
         <div class="premium-name">Mako</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Rose Team Leader','2.50')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Rose Team Leader','2.50')">
         <div class="premium-name">Rose Team Leader</div>
         <div class="premium-price">€ 2.50</div>
       </div>
-      <div class="premium-card" onclick="openCheckout('Rogue Agent','5.00')">
+      <div class="premium-card" data-cat="skins" onclick="openCheckout('Rogue Agent','5.00')">
         <div class="premium-name">Rogue Agent</div>
         <div class="premium-price">€ 5.00</div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- PICKAXES & GLIDERS -->
-<section class="sec" id="pickaxes" style="background:#080808">
-  <div class="sec-inner">
-    <div class="sec-label reveal"><i>[04]</i><span class="line"></span>Product line</div>
-    <h2 class="sec-title reveal">Pickaxes &amp; <span class="hl">Gliders</span></h2>
-    <p class="sec-desc reveal">Accounts with rare cosmetics. Leviathan Axe, Mako Glider, Merry Mint Axe — for collector setups.</p>
-    <img src="img/pickaxes-banner.webp" alt="Pickaxes and gliders" class="pickaxe-banner reveal">
-    <div class="pickaxe-items reveal">
-      <div class="pickaxe-card" onclick="openCheckout('Leviathan Axe Account','17.99')">
-        <div class="pickaxe-label">LEVIATHAN AXE</div>
-        <div class="pickaxe-price">€ 17.99</div>
-        <div class="pickaxe-name">Buy / Discord →</div>
+      <!-- MYSTERY BACKPACKS -->
+      <div class="premium-card" data-cat="mystery" onclick="openCheckout('Mystery Backpack S','5.00')">
+        <div class="premium-name">Mystery Backpack S</div>
+        <div class="premium-price">€ 5.00</div>
       </div>
-      <div class="pickaxe-card" onclick="openCheckout('Mako Glider Account','7.99')">
-        <div class="pickaxe-label">MAKO GLIDER</div>
-        <div class="pickaxe-price">€ 7.99</div>
-        <div class="pickaxe-name">Buy / Discord →</div>
+      <div class="premium-card" data-cat="mystery" onclick="openCheckout('Mystery Backpack M','10.00')">
+        <div class="premium-name">Mystery Backpack M</div>
+        <div class="premium-price">€ 10.00</div>
       </div>
-      <div class="pickaxe-card" onclick="openCheckout('Merry Mint Axe Account','14.99')">
-        <div class="pickaxe-label">MERRY MINT AXE</div>
-        <div class="pickaxe-price">€ 14.99</div>
-        <div class="pickaxe-name">Buy / Discord →</div>
+      <div class="premium-card" data-cat="mystery" onclick="openCheckout('Mystery Backpack L','20.00')">
+        <div class="premium-name">Mystery Backpack L</div>
+        <div class="premium-price">€ 20.00</div>
       </div>
+
+      <!-- SKIN PACKS -->
+      <div class="premium-card" data-cat="skinpacks" onclick="openCheckout('Skin Pack 10 Skins','15.00')">
+        <div class="premium-name">Skin Pack — 10 Skins</div>
+        <div class="premium-price">€ 15.00</div>
+      </div>
+      <div class="premium-card" data-cat="skinpacks" onclick="openCheckout('Skin Pack 50 Skins','25.00')">
+        <div class="premium-name">Skin Pack — 50 Skins</div>
+        <div class="premium-price">€ 25.00</div>
+      </div>
+      <div class="premium-card" data-cat="skinpacks" onclick="openCheckout('Skin Pack 100+ Skins','40.00')">
+        <div class="premium-name">Skin Pack — 100+ Skins</div>
+        <div class="premium-price">€ 40.00</div>
+      </div>
+
+      <!-- PICKAXES & GLIDERS -->
+      <div class="premium-card" data-cat="pickaxes" onclick="openCheckout('Leviathan Axe Account','17.99')">
+        <div class="premium-name">Leviathan Axe</div>
+        <div class="premium-price">€ 17.99</div>
+      </div>
+      <div class="premium-card" data-cat="pickaxes" onclick="openCheckout('Mako Glider Account','7.99')">
+        <div class="premium-name">Mako Glider</div>
+        <div class="premium-price">€ 7.99</div>
+      </div>
+      <div class="premium-card" data-cat="pickaxes" onclick="openCheckout('Merry Mint Axe Account','14.99')">
+        <div class="premium-name">Merry Mint Axe</div>
+        <div class="premium-price">€ 14.99</div>
+      </div>
+
+      <!-- V-BUCKS -->
+      <div class="premium-card" data-cat="vbucks" onclick="openCheckout('V-Bucks 1000','5.00')">
+        <div class="premium-name">V-Bucks — 1,000</div>
+        <div class="premium-price">€ 5.00</div>
+      </div>
+      <div class="premium-card" data-cat="vbucks" onclick="openCheckout('V-Bucks 2800','12.00')">
+        <div class="premium-name">V-Bucks — 2,800</div>
+        <div class="premium-price">€ 12.00</div>
+      </div>
+      <div class="premium-card" data-cat="vbucks" onclick="openCheckout('V-Bucks 5000','20.00')">
+        <div class="premium-name">V-Bucks — 5,000</div>
+        <div class="premium-price">€ 20.00</div>
+      </div>
+
+      <div class="cat-empty" id="cat-empty">No products in this category yet.</div>
     </div>
   </div>
 </section>
@@ -1083,6 +1130,31 @@
 </div>
 
 <script>
+  // ── CATEGORY FILTER ──
+  document.addEventListener('DOMContentLoaded', function() {
+    var btns = document.querySelectorAll('.cat-btn');
+    var cards = document.querySelectorAll('#shop-grid .premium-card');
+    var empty = document.getElementById('cat-empty');
+
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var filter = btn.getAttribute('data-filter');
+        btns.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var visible = 0;
+        cards.forEach(function(card) {
+          if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        empty.style.display = visible === 0 ? 'block' : 'none';
+      });
+    });
+  });
+
   // ── TAB SWITCHING ──
   function showPage(id) {
     // hide all page sections
