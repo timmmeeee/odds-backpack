@@ -85,47 +85,62 @@
     .side-l{left:max(1.5rem,calc(50% - 600px))}
     .side-r{right:max(1.5rem,calc(50% - 600px));font-family:var(--mono);font-weight:500;color:#9a9a9a}
     /* ── 3D CHROME LOGO ── */
-    .chrome-logo-wrap{position:relative;display:inline-block;margin-bottom:.4rem;animation:logo-float 5s ease-in-out infinite}
-    .chrome-logo-face,.chrome-logo-rim{font-family:'UnifrakturMaguntia',serif;font-size:clamp(4rem,13vw,11rem);font-weight:400;letter-spacing:.02em;white-space:nowrap;line-height:1;display:block}
-    .chrome-logo-face{position:relative;z-index:1;
-      background:linear-gradient(175deg,
-        #ffffff 0%,#f0f0f0 4%,#d8d8d8 8%,#ffffff 13%,#b0b0b0 18%,
-        #e8e8e8 23%,#ffffff 28%,#c0c0c0 33%,#f5f5f5 38%,#d0d0d0 43%,
-        #ffffff 48%,#a8a8a8 53%,#e0e0e0 58%,#ffffff 63%,#c8c8c8 68%,
-        #f0f0f0 73%,#b8b8b8 78%,#ffffff 83%,#d4d4d4 88%,#f8f8f8 93%,#ffffff 100%);
-      background-size:300% 300%;
-      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    .chrome-logo-wrap{position:relative;display:inline-block;margin-bottom:.4rem;
+      will-change:transform;
+      animation:logo-float 5s ease-in-out infinite}
+    .chrome-logo-face,.chrome-logo-rim{
+      font-family:'UnifrakturMaguntia',serif;
+      font-size:clamp(4rem,13vw,11rem);
+      font-weight:400;letter-spacing:.02em;white-space:nowrap;line-height:1.1;display:block}
+    .chrome-logo-face{
+      position:relative;z-index:1;
+      color:transparent;
+      background:linear-gradient(100deg,
+        #fff 0%,#ccc 10%,#888 20%,#fff 30%,
+        #aaa 40%,#fff 50%,#bbb 60%,
+        #fff 70%,#999 80%,#eee 90%,#fff 100%);
+      background-size:200% 100%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      will-change:background-position;
+      animation:logo-shimmer 3s linear infinite;
       filter:
-        drop-shadow(1px 1px 0 rgba(80,80,80,.9))
-        drop-shadow(2px 2px 0 rgba(60,60,60,.8))
-        drop-shadow(4px 4px 0 rgba(40,40,40,.7))
-        drop-shadow(6px 6px 0 rgba(20,20,20,.6))
-        drop-shadow(8px 8px 0 rgba(0,0,0,.5))
-        drop-shadow(0 40px 60px rgba(0,0,0,.95));
-      animation:logo-shimmer 5.5s linear infinite}
-    .chrome-logo-rim{position:absolute;left:0;top:0;z-index:2;
-      -webkit-text-fill-color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9);
-      filter:drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 20px rgba(255,255,255,.3));
+        drop-shadow(1px 1px 0 #333)
+        drop-shadow(3px 3px 0 #222)
+        drop-shadow(6px 6px 0 #111)
+        drop-shadow(0 30px 50px rgba(0,0,0,.95))}
+    .chrome-logo-rim{
+      position:absolute;left:0;top:0;z-index:2;
+      color:transparent;
+      -webkit-text-fill-color:transparent;
+      -webkit-text-stroke:1.5px rgba(255,255,255,.85);
+      will-change:filter;
       animation:logo-rim 3.8s ease-in-out infinite}
-    .chrome-logo-halo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-      width:110%;height:140%;z-index:0;
-      background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(255,255,255,.12) 0%,transparent 70%);
-      filter:blur(8px);animation:logo-glow 5s ease-in-out infinite;pointer-events:none}
+    .chrome-logo-halo{
+      position:absolute;left:50%;top:50%;
+      transform:translate(-50%,-50%);
+      width:120%;height:160%;z-index:0;
+      background:radial-gradient(ellipse 55% 35% at 50% 50%,rgba(255,255,255,.15) 0%,transparent 70%);
+      filter:blur(12px);
+      will-change:opacity;
+      animation:logo-glow 5s ease-in-out infinite;
+      pointer-events:none}
     @keyframes logo-float{
-      0%,100%{transform:perspective(700px) rotateX(8deg) rotateY(1deg) translateY(0)}
-      25%{transform:perspective(700px) rotateX(7deg) rotateY(-1deg) translateY(-20px)}
-      50%{transform:perspective(700px) rotateX(9deg) rotateY(0deg) translateY(-16px)}
-      75%{transform:perspective(700px) rotateX(7.5deg) rotateY(1.5deg) translateY(-8px)}}
+      0%,100%{transform:perspective(700px) rotateX(8deg) rotateY(1deg) translateY(0px)}
+      25%{transform:perspective(700px) rotateX(7deg) rotateY(-1deg) translateY(-18px)}
+      50%{transform:perspective(700px) rotateX(9deg) rotateY(0deg) translateY(-14px)}
+      75%{transform:perspective(700px) rotateX(7.5deg) rotateY(1.5deg) translateY(-7px)}}
     @keyframes logo-shimmer{
-      0%{background-position:200% 0%}
-      100%{background-position:-200% 0%}}
+      0%{background-position:100% 0}
+      100%{background-position:-100% 0}}
     @keyframes logo-rim{
-      0%,100%{filter:drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 20px rgba(255,255,255,.3))}
-      33%{filter:drop-shadow(0 0 18px rgba(255,255,255,.9)) drop-shadow(0 0 32px rgba(255,255,255,.5))}
-      66%{filter:drop-shadow(0 0 8px rgba(255,255,255,.4)) drop-shadow(0 0 24px rgba(255,255,255,.2))}}
+      0%,100%{filter:drop-shadow(0 0 8px rgba(255,255,255,.5)) drop-shadow(0 0 16px rgba(255,255,255,.25))}
+      40%{filter:drop-shadow(0 0 16px rgba(255,255,255,.9)) drop-shadow(0 0 30px rgba(255,255,255,.5))}
+      70%{filter:drop-shadow(0 0 6px rgba(255,255,255,.35)) drop-shadow(0 0 12px rgba(255,255,255,.15))}}
     @keyframes logo-glow{
-      0%,100%{opacity:.7;transform:translate(-50%,-50%) scaleX(1)}
-      50%{opacity:1;transform:translate(-50%,-50%) scaleX(1.08)}}
+      0%,100%{opacity:.6}
+      50%{opacity:1}}
     .hero-foot{position:absolute;left:0;right:0;bottom:2.2rem;z-index:2;max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;text-align:left}
     .hero-head{font-weight:800;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.035em;color:#f4f4f4}
     .hero-side{max-width:400px}
@@ -294,8 +309,10 @@
   <style>
     /* ── PREMIUM SKINS ── */
     .premium-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2rem}
-    .premium-card{background:#0f0f0f;border:1px solid #232323;border-radius:14px;padding:1.2rem 1rem;cursor:pointer;transition:border-color .25s,transform .25s;text-align:left}
+    .premium-card{background:#0f0f0f;border:1px solid #232323;border-radius:14px;padding:1.2rem 1rem;cursor:pointer;transition:border-color .25s,transform .25s;text-align:left;overflow:hidden}
     .premium-card:hover{border-color:#4a4a4a;transform:translateY(-3px)}
+    .premium-card:hover .premium-img{transform:scale(1.04)}
+    .premium-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;margin-bottom:.8rem;transition:transform .35s ease}
     .premium-name{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin-bottom:.5rem;line-height:1.3}
     .premium-price{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.02em}
 
@@ -645,18 +662,22 @@
     <p class="sec-desc reveal">Rare and exclusive skins — single accounts with specific cosmetics. OG, grail-tier, collector pieces.</p>
     <div class="premium-grid reveal">
       <div class="premium-card" onclick="openCheckout('Black Knight','25.00')">
+        <img class="premium-img" src="images/black-knight.png" alt="Black Knight skin">
         <div class="premium-name">Black Knight</div>
         <div class="premium-price">€ 25.00</div>
       </div>
       <div class="premium-card" onclick="openCheckout('Kratos','20.00')">
+        <img class="premium-img" src="images/kratos.png" alt="Kratos skin">
         <div class="premium-name">Kratos</div>
         <div class="premium-price">€ 20.00</div>
       </div>
       <div class="premium-card" onclick="openCheckout('Galaxy Skin','20.00')">
+        <img class="premium-img" src="images/galaxy.png" alt="Galaxy skin">
         <div class="premium-name">Galaxy</div>
         <div class="premium-price">€ 20.00</div>
       </div>
       <div class="premium-card" onclick="openCheckout('Sparkle Specialist','20.00')">
+        <img class="premium-img" src="images/sparkle-specialist.png" alt="Sparkle Specialist skin">
         <div class="premium-name">Sparkle Specialist</div>
         <div class="premium-price">€ 20.00</div>
       </div>
